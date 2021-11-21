@@ -1,10 +1,10 @@
 export const HOBBY_PLAN = {
-  nickname: 'hobby',
+  nickname: 'monthly',
   price: 29,
-  priceId: 'price_1GyDrLAORRjdBXUFYFF7kegx',
+  priceId: 'price_1JtJWFEt1faW37yNXHQBhimP',
   description:
     'Blue bottle crucifix vinyl post-ironic four dollar toast vegan taxidermy. Gastropub indxgo juice poutine, ramps microdosing banh mi pug VHS try-hard.',
-  title: 'Hobby Plan',
+  title: 'Monthly Plan',
   usps: [
     'Fingerstache disrupt',
     'Franzen hashtag',
@@ -14,12 +14,12 @@ export const HOBBY_PLAN = {
 };
 
 export const PRO_PLAN = {
-  nickname: 'pro',
-  price: 49,
-  priceId: 'price_1H0kfSAORRjdBXUFxoMTAfrx',
+  nickname: 'annual',
+  price: 300,
+  priceId: 'price_1JtJWFEt1faW37yNIRR7xD1z',
   description:
     'Blue bottle crucifix vinyl post-ironic four dollar toast vegan taxidermy. Gastropub indxgo juice poutine, ramps microdosing banh mi pug VHS try-hard.',
-  title: 'Pro Plan',
+  title: 'Annual Plan',
   usps: [
     'Fingerstache disrupt',
     'Franzen hashtag',

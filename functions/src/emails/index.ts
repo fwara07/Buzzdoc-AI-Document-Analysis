@@ -8,20 +8,20 @@ import {
 export const sendWelcomeEmail = (user) => {
   // Send welcome email
   const emailTemplate = {
-    From: 'jake@raterfox.com',
+    From: 'info@buzzdoc.io',
     To: user.email,
     TemplateId: welcomeTemplateId,
     TemplateModel: {
-      product_url: 'https://demo.serverless.page/',
-      product_name: 'Serverless SaaS Demo',
+      product_url: 'http://localhost:3000/',
+      product_name: 'Buzzdoc',
       name: user.name,
-      action_url: 'https://demo.serverless.page/account/billing',
-      support_email: 'jake@raterfox.com',
+      action_url: 'http://localhost:3000/account/billing',
+      support_email: 'info@buzzdoc.io',
       sender_name: 'Jake',
-      help_url: 'https://demo.serverless.page/',
-      company_name: 'Serverless SaaS',
+      help_url: 'http://localhost:3000/',
+      company_name: 'Buzzdoc Legal Doc Analysis',
       company_address: '',
-      login_url: 'https://demo.serverless.page/login',
+      login_url: 'http://localhost:3000/login',
     },
   };
 
@@ -41,22 +41,22 @@ export const sendTeamInviteEmail = functions.https.onCall(
     }
 
     const emailTemplate = {
-      From: 'jake@raterfox.com',
+      From: 'info@buzzdoc.io',
       To: data.emailTo,
       TemplateId: teamInviteTemplateId,
       TemplateAlias: 'user-invitation',
       TemplateModel: {
         product_url: 'https://demo.serverless.page',
-        product_name: 'Serverless SaaS Demo',
+        product_name: 'Buzzdoc',
         name: '',
         invite_sender_name: data.teamOwnerName,
         invite_sender_organization_name: data.teamName,
-        action_url: `https://demo.serverless.page/signup?teamId=${data.teamId}&email=${data.emailTo}`,
-        support_email: 'https://demo.serverless.page/',
-        live_chat_url: 'https://demo.serverless.page/',
-        help_url: 'https://demo.serverless.page/',
-        company_name: 'Serverless SaaS Demo',
-        company_address: 'Serverless SaaS Demo',
+        action_url: `http://localhost:3000/signup?teamId=${data.teamId}&email=${data.emailTo}`,
+        support_email: 'http://localhost:3000/',
+        live_chat_url: 'http://localhost:3000/',
+        help_url: 'http://localhost:3000/',
+        company_name: 'Buzzdoc Legal Doc Analysis',
+        company_address: '',
       },
     };
 

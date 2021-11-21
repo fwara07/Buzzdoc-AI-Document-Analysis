@@ -27,6 +27,23 @@ export const useAuth: any = () => {
 const useAuthProvider = () => {
   const [user, setUser] = useState(null);
 
+  useEffect(() => {
+    if (user?.uid) {
+      // Subscribe to user document
+      db.collection('users')
+        .doc(user.uid)
+        .onSnapshot((doc) => setUser(doc.data()));
+    }
+  }, [user?.uid]);
+
+  useEffect(() => {
+    // Subscribe to user on mount
+    const unsubscribe = auth.onAuthStateChanged(handleAuthStateChanged);
+
+    // Unsubscribe on cleanup
+    return () => unsubscribe();
+  }, []);
+
   const createUser = async (currentUser: any) => {
     try {
       return db
@@ -101,7 +118,8 @@ const useAuthProvider = () => {
       .get()
       .then(function (doc) {
         if (doc.exists) {
-          setUser({ ...user, ...doc.data() });
+          const additionalData = doc.data();
+          setUser({ ...user, ...additionalData });
         } else {
           console.log('No such document!');
         }
@@ -114,23 +132,6 @@ const useAuthProvider = () => {
       getUserAdditionalData(user);
     }
   };
-
-  useEffect(() => {
-    // Subscribe to user on mount
-    const unsubscribe = auth.onAuthStateChanged(handleAuthStateChanged);
-
-    // Unsubscribe on cleanup
-    return () => unsubscribe();
-  }, []);
-
-  useEffect(() => {
-    if (user?.uid) {
-      // Subscribe to user document
-      db.collection('users')
-        .doc(user.uid)
-        .onSnapshot((doc) => setUser(doc.data()));
-    }
-  }, [user?.uid]);
 
   return {
     user,

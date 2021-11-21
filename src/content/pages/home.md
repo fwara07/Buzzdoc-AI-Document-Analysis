@@ -1,10 +1,7 @@
 ---
 hero_version: 1
-hero_title: Build a SaaS faster than ever
-hero_description: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-  do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-  minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-  commodo consequat.
+hero_title: Get more with Buzzdoc Analysis
+hero_description: The perfect legal tool for analysing any legal document within minutes.
 hero_image: img/serverless-saas.jpg
 feature_version: 1
 feature_title: Our amazing features

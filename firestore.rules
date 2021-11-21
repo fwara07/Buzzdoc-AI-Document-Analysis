@@ -27,6 +27,13 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Basic rules applied to analysis documents
+    match /analysis/{uid} {
+      allow read, create: if isUser(uid);
+      allow update: if isSignedIn() && isUser(uid);
+      allow delete: if false;
+    }
+
     // Helper functions to create better rules
 
     // Checks if the current user is signed in

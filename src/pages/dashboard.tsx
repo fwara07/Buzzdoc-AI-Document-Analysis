@@ -1,14 +1,33 @@
 import { useRequireAuth } from 'hooks/useRequireAuth';
 import Layout from 'components/dashboard/Layout';
 import BreadCrumbs from 'components/dashboard/BreadCrumbs';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
+import { getAllUserAnalysis } from 'services/analysis';
+import Link from 'next/dist/client/link';
 
 const DashboardPage: React.FC = () => {
+  const [userAnalysis, setUserAnalysis] = useState([]);
   const { user } = useRequireAuth();
-  if (!user) return null;
+  console.log(user);
+  console.log(user);
+  useEffect(() => {
+    if (user?.uid) {
+      console.log(user);
+      getAllUserAnalysis(user.uid).then((data) => {
+        console.log(data);
+        setUserAnalysis(data);
+      });
+    }
+  }, [user?.uid]);
+
+  if (!user) {
+    return null;
+  }
 
   const greetUser = () => {
+    console.log(user);
     const currentHour = new Date().getHours();
-
     if (currentHour < 12) {
       return `Good morning, ${user.name}`;
     }
@@ -16,6 +35,12 @@ const DashboardPage: React.FC = () => {
       return `Good afternoon, ${user.name}`;
     }
     return `Good evening, ${user.name}`;
+  };
+
+  const getDate = (date) => {
+    var time = new Date(date);
+    console.log(date);
+    return time.toDateString();
   };
 
   const breadCrumbs = {
@@ -58,9 +83,9 @@ const DashboardPage: React.FC = () => {
                       aria-hidden="true"
                     >
                       <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
                         d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"
                       />
                     </svg>
@@ -68,11 +93,11 @@ const DashboardPage: React.FC = () => {
                   <div className="flex-1 w-0 ml-5">
                     <dl>
                       <dt className="text-sm font-medium text-gray-500 truncate">
-                        Balance
+                        Minutes Saved
                       </dt>
                       <dd>
                         <div className="text-lg font-bold text-gray-900">
-                          €10,250
+                          245
                         </div>
                       </dd>
                     </dl>
@@ -92,9 +117,9 @@ const DashboardPage: React.FC = () => {
                       stroke="currentColor"
                     >
                       <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
                         d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
                       ></path>
                     </svg>
@@ -102,11 +127,11 @@ const DashboardPage: React.FC = () => {
                   <div className="flex-1 w-0 ml-5">
                     <dl>
                       <dt className="text-sm font-medium text-gray-500 truncate">
-                        Pending
+                        Saved Analyis
                       </dt>
                       <dd>
                         <div className="text-lg font-bold text-gray-900">
-                          €2,750
+                          90
                         </div>
                       </dd>
                     </dl>
@@ -126,9 +151,9 @@ const DashboardPage: React.FC = () => {
                       stroke="currentColor"
                     >
                       <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
                         d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                       ></path>
                     </svg>
@@ -136,11 +161,11 @@ const DashboardPage: React.FC = () => {
                   <div className="flex-1 w-0 ml-5">
                     <dl>
                       <dt className="text-sm font-medium text-gray-500 truncate">
-                        Processed
+                        Credits
                       </dt>
                       <dd>
                         <div className="text-lg font-bold text-gray-900">
-                          €30,625
+                          6/10
                         </div>
                       </dd>
                     </dl>
@@ -150,9 +175,113 @@ const DashboardPage: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="flex content-center justify-center h-48 mt-8 overflow-hidden bg-white rounded-lg shadow-md">
-          <div className="mt-20 text-lg font-semibold text-gray-900">
-            Your dashboard page
+        <div className="content-center justify-center h-auto mt-8 overflow-hidden bg-white rounded-lg shadow-md">
+          <div className="">
+            <div className="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+              <div className="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
+                <div className="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
+                  {userAnalysis.length === 0 ? (
+                    <div className="flex flex-col content-center justify-center">
+                      <div className="mt-20 mb-4 text-lg font-semibold text-center text-gray-900">
+                        No document analysis has been started.
+                      </div>
+                      <div className=" mb-3 text-base font-normal text-center text-gray-900">
+                        Click below to start a new analysis
+                      </div>
+                      <Link href="/analyse">
+                        <button className="self-center mb-20 w-44 text-center h-12 text-lg w-32 border-blue-400 border-2 rounded text-gray-900 hover:text-white hover:bg-blue-600">
+                          {'+ Create'}
+                        </button>
+                      </Link>
+                    </div>
+                  ) : (
+                    <table className="min-w-full divide-y divide-gray-200">
+                      <thead className="bg-gray-50">
+                        <tr>
+                          <th
+                            scope="col"
+                            className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                          >
+                            Name
+                          </th>
+                          <th
+                            scope="col"
+                            className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                          >
+                            Id
+                          </th>
+                          <th
+                            scope="col"
+                            className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                          >
+                            Status
+                          </th>
+                          <th scope="col" className="relative px-6 py-3">
+                            <span className="sr-only">Edit</span>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="bg-white divide-y divide-gray-200">
+                        {userAnalysis.map((analysis) => (
+                          <tr key={analysis.id}>
+                            <td className="px-6 py-4 whitespace-nowrap">
+                              <div className="flex items-center">
+                                <div className="flex-shrink-0 h-10 w-10">
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    className="h-6 w-6"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                  >
+                                    <path
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      strokeWidth={2}
+                                      d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                    />
+                                  </svg>
+                                </div>
+                                <div className="ml-4">
+                                  <div className="text-sm font-medium text-gray-900">
+                                    {analysis.name}
+                                  </div>
+                                  <div className="text-sm text-gray-500">
+                                    {getDate(analysis.createdAt)}
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                            <td className="px-6 py-4 whitespace-nowrap">
+                              <div className="text-sm text-gray-900">
+                                {analysis.id}
+                              </div>
+                            </td>
+                            <td className="px-6 py-4 whitespace-nowrap">
+                              <span
+                                className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-${
+                                  analysis.completed ? 'blue' : 'green'
+                                }-800`}
+                              >
+                                {analysis.completed ? 'Completed' : 'Active'}
+                              </span>
+                            </td>
+                            <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                              <a
+                                href={`/analyse/${analysis.id}`}
+                                className="text-indigo-600 hover:text-indigo-900"
+                              >
+                                Visit
+                              </a>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

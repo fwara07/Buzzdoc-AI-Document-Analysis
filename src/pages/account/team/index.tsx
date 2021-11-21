@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useState, Fragment, useEffect } from 'react';
 import Link from 'next/link';
 import firebase from 'firebase/app';
 import { useForm } from 'react-hook-form';
-
+import { Listbox, Transition } from '@headlessui/react';
+import { CheckIcon, SelectorIcon } from '@heroicons/react/solid';
 import { functions } from 'config/firebase';
 import { useTeam } from 'hooks/useTeam';
 import { useToast } from 'hooks/useToast';
@@ -30,6 +31,8 @@ const breadCrumbs = {
   },
 };
 
+const roleArr = [{ name: 'View' }, { name: 'Edit' }];
+
 const Team: React.FC = () => {
   const { register, errors, handleSubmit } = useForm();
   const { addToast } = useToast();
@@ -37,9 +40,11 @@ const Team: React.FC = () => {
   const { team } = useTeam();
   const [formOpen, setFormOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isLoadingPerm, setIsLoadingPerm] = useState(false);
   const [hasResendInvite, setHasResendInvite] = useState(null);
   const [error, setError] = useState(null);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [selected, setSelected] = useState({});
 
   if (!user) return null;
 
@@ -51,6 +56,7 @@ const Team: React.FC = () => {
       status: 'invited',
       invitedAt: Date.now(),
       role: 'member',
+      permission: 'edit',
       ...data,
     };
     updateTeam(team.id as string, {
@@ -117,6 +123,44 @@ const Team: React.FC = () => {
       });
   };
 
+  const handleChange = (value, member) => {
+    setSelected((prevState) => {
+      const newState = { ...prevState };
+      newState[member.name] = { ...value };
+      return newState;
+    });
+  };
+
+  const savePermissions = () => {
+    setIsLoadingPerm(true);
+    const updatedTeamMembers = [];
+    team.users.map((user) => {
+      const permissions = { ...selected };
+      if (user.hasOwnProperty('permission')) {
+        if (permissions.hasOwnProperty(user.name)) {
+          const newUser = { ...user };
+          newUser.permission = permissions[user.name].name;
+          updatedTeamMembers.push(newUser);
+        } else {
+          updatedTeamMembers.push(user);
+        }
+      } else {
+        updatedTeamMembers.push(user);
+      }
+    });
+    const updatedTeam = { ...team, users: updatedTeamMembers };
+    updateTeam(team.id, updatedTeam)
+      .catch((error) => setError(error))
+      .finally(() => {
+        setIsLoadingPerm(false);
+        addToast({
+          title: 'User Permissions Saved',
+          description: `The team member's permissions have been successfully save.`,
+          type: 'success',
+        });
+      });
+  };
+
   return (
     <Layout>
       <div className="px-4 py-10 pb-12 mx-auto max-w-7xl sm:px-6 lg:px-8">
@@ -150,7 +194,7 @@ const Team: React.FC = () => {
                       <p>{`Team ID: ${team.id}`}</p>
                       <p>{`Team Slug: ${team.slug}`}</p>
                       <p>{`Team Member Count: ${team.users.length}`}</p>
-                      <p>{`Invite link: https://demo.serverless.page/signup?teamId=${team.id}`}</p>
+                      <p>{`Invite link: http://localhost:3000/signup?teamId=${team.id}`}</p>
                     </div>
                   </div>
                   <div className="pt-5 border-t border-gray-200">
@@ -207,21 +251,108 @@ const Team: React.FC = () => {
                                       'Resend invite'}
                                 </button>
                               ) : (
-                                <span className="inline-flex justify-center w-full px-4 py-2 mr-3 text-base font-medium leading-6 text-gray-700 bg-white sm:text-sm sm:leading-5">
+                                <span className="inline-flex justify-center w-full px-4 py-2  text-base font-medium leading-6 text-gray-700 bg-white sm:text-sm sm:leading-5">
                                   {member.status == 'active'
                                     ? 'Active'
                                     : 'Invited'}
                                 </span>
                               )}
                               {member.role !== 'owner' && user.isTeamOwner && (
-                                <button
-                                  className="flex items-center justify-center px-3 py-2 text-sm text-white transition duration-150 ease-in-out bg-red-600 border border-transparent rounded-md hover:bg-red-500 focus:outline-none focus:border-red-700 focus:shadow-outline-red sm:text-sm sm:leading-5"
-                                  onClick={() =>
-                                    setShowConfirmModal(member.email)
-                                  }
-                                >
-                                  Delete
-                                </button>
+                                <>
+                                  <div className=" w-44 mr-4">
+                                    <Listbox
+                                      value={selected[member.name]}
+                                      onChange={(e) => handleChange(e, member)}
+                                    >
+                                      <div className="relative mt-1">
+                                        <Listbox.Button className=" w-full py-2 pl-3 pr-10 text-left bg-white focus:outline-none rounded-lg cursor-default border-2 focus-visible:ring-2 focus-visible:ring-opacity-75 focus-visible:ring-white focus-visible:ring-offset-orange-300 focus-visible:ring-offset-2 focus-visible:border-indigo-500 sm:text-sm">
+                                          <span className="block truncate">
+                                            {selected[member.name] === undefined
+                                              ? member.permission
+                                                  .toLowerCase()
+                                                  .replace(
+                                                    /\w/,
+                                                    (firstLetter) =>
+                                                      firstLetter.toUpperCase()
+                                                  )
+                                              : selected[member.name].name}
+                                          </span>
+                                          <span className="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+                                            <SelectorIcon
+                                              className="w-5 h-5 text-gray-400"
+                                              aria-hidden="true"
+                                            />
+                                          </span>
+                                        </Listbox.Button>
+                                        <Transition
+                                          as={Fragment}
+                                          leave="transition ease-in duration-100"
+                                          leaveFrom="opacity-100"
+                                          leaveTo="opacity-0"
+                                        >
+                                          <Listbox.Options className="sticky w-full py-1 mt-1 text-base bg-white rounded-md shadow-lg max-h-60 ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+                                            {roleArr.map(
+                                              (person, personIdx) => (
+                                                <Listbox.Option
+                                                  key={personIdx}
+                                                  className={({ active }) =>
+                                                    `${
+                                                      active
+                                                        ? 'text-amber-900 bg-amber-100'
+                                                        : 'text-gray-900'
+                                                    }
+                                                    cursor-default select-none relative py-2 pl-8 pr-4`
+                                                  }
+                                                  value={person}
+                                                >
+                                                  {({ selected, active }) => {
+                                                    console.log(selected);
+                                                    return (
+                                                      <>
+                                                        <span
+                                                          className={`${
+                                                            selected
+                                                              ? 'font-medium'
+                                                              : 'font-normal'
+                                                          } block truncate`}
+                                                        >
+                                                          {person.name}
+                                                        </span>
+                                                        {selected ? (
+                                                          <span
+                                                            className={`${
+                                                              active
+                                                                ? 'text-amber-600'
+                                                                : 'text-amber-600'
+                                                            }
+                                                          absolute inset-y-0 left-0 flex items-center pl-3`}
+                                                          >
+                                                            <CheckIcon
+                                                              className="w-5 h-5"
+                                                              aria-hidden="true"
+                                                            />
+                                                          </span>
+                                                        ) : null}
+                                                      </>
+                                                    );
+                                                  }}
+                                                </Listbox.Option>
+                                              )
+                                            )}
+                                          </Listbox.Options>
+                                        </Transition>
+                                      </div>
+                                    </Listbox>
+                                  </div>
+                                  <button
+                                    className="flex items-center justify-center px-3 py-2 text-sm text-white transition duration-150 ease-in-out bg-red-600 border border-transparent rounded-md hover:bg-red-500 focus:outline-none focus:border-red-700 focus:shadow-outline-red sm:text-sm sm:leading-5"
+                                    onClick={() =>
+                                      setShowConfirmModal(member.email)
+                                    }
+                                  >
+                                    Delete
+                                  </button>
+                                </>
                               )}
                             </div>
                           </div>
@@ -233,6 +364,14 @@ const Team: React.FC = () => {
                   <div className="pt-5 border-t border-gray-200">
                     {user.isTeamOwner && !formOpen && (
                       <div className="flex justify-end">
+                        <span className="rounded-md shadow-smn mr-8">
+                          <button
+                            className="flex items-center justify-center px-3 py-2 text-sm font-medium text-gray-800 transition duration-150 ease-in-out bg-white border border-indigo-600 rounded-md hover:bg-indigo-500 hover:text-white focus:outline-none focus:border-indigo-700 focus:shadow-outline-indigo sm:text-sm sm:leading-5"
+                            onClick={savePermissions}
+                          >
+                            Save Permissions
+                          </button>
+                        </span>
                         <span className="rounded-md shadow-sm">
                           <Button
                             title="Invite a member"

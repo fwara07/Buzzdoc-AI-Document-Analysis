@@ -20,6 +20,13 @@
     }
   },
   "dependencies": {
+    "@headlessui/react": "^1.4.2",
+    "@heroicons/react": "^1.0.5",
+    "@react-pdf-viewer/core": "^2.11.0",
+    "@react-pdf-viewer/default-layout": "^2.11.0",
+    "@react-pdf-viewer/highlight": "^2.11.0",
+    "@react-pdf-viewer/thumbnail": "^2.11.0",
+    "@react-pdf-viewer/toolbar": "^2.11.0",
     "@stripe/stripe-js": "1.9.0",
     "@tailwindcss/typography": "0.3.0",
     "autoprefixer": "10.0.2",
@@ -28,11 +35,14 @@
     "firebase-functions": "3.11.0",
     "netlify-cms-app": "2.12.25",
     "next": "10.0.0",
+    "openai-api": "^1.2.6",
+    "pdfjs-dist": "^2.6.347",
     "postcss": "8.1.8",
     "react": "17.0.0",
     "react-dom": "17.0.0",
     "react-dropzone": "11.2.0",
     "react-hook-form": "6.9.2",
+    "react-pdf": "^5.5.0",
     "react-transition-group": "4.4.1",
     "tailwindcss": "2.0.2"
   },

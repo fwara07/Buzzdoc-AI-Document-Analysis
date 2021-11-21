@@ -7,9 +7,9 @@ const Header = (): JSX.Element => {
         <Link href="/">
           <a className="flex items-center mb-4 font-medium text-gray-900 title-font md:mb-0">
             <img
-              className="w-auto h-8 sm:h-10"
-              src="/img/logo.png"
-              alt="Serverless SaaS Boilerplate"
+              className="w-auto h-10 sm:h-12"
+              src="/img/buzzdoclogofinal.png"
+              alt="Buzzdoc Logo"
             />
           </a>
         </Link>

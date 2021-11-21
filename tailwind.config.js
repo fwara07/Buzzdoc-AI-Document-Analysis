@@ -18,7 +18,20 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['Inter var', ...defaultTheme.fontFamily.sans],
+        sans: [
+          'Segoe UI',
+          'Inter var',
+          'Inter',
+          'system-ui',
+          'Roboto',
+          'Helvetica',
+          'Arial',
+          'sans-serif',
+          'Apple Color Emoji',
+          'Segoe UI Emoji',
+          'Segoe UI Symbol',
+          ...defaultTheme.fontFamily.sans,
+        ],
       },
       maxWidth: {
         '8xl': '90rem',
