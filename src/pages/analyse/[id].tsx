@@ -1169,8 +1169,8 @@ const AnalysisPage: React.FC = () => {
   useEffect(() => {
     if (user?.uid) {
       console.log(user);
-      getAnalysis(String(id))
-        .then((data) => {
+      try {
+        getAnalysis(String(id)).then((data) => {
           console.log(data);
           setPdfUrl(data.pdfUrl);
           const notes = data['tools']['notes'];
@@ -1198,16 +1198,16 @@ const AnalysisPage: React.FC = () => {
             setKeywords(keywords);
           }
           console.log(notes);
-        })
-        .catch((_error) => {
-          console.error(_error);
-          push('/dashboard');
-          addToast({
-            title: 'Error',
-            description: 'There was an error getting the document.',
-            type: 'error',
-          });
         });
+      } catch (_err) {
+        console.error(_err);
+        push('/dashboard');
+        addToast({
+          title: 'Error',
+          description: 'There was an error getting the document.',
+          type: 'error',
+        });
+      }
     }
   }, [user?.uid]);
 

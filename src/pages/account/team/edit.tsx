@@ -44,8 +44,8 @@ const EditTeamPage: React.FC = () => {
   const onSubmit = (data: { name: string }) => {
     setIsLoading(true);
     setError(null);
-    updateTeam(team.id, data)
-      .then(() => {
+    try {
+      updateTeam(team.id, data).then(() => {
         setIsLoading(false);
         push('/account/team');
         addToast({
@@ -53,8 +53,10 @@ const EditTeamPage: React.FC = () => {
           description: 'You have successfully updated the Team',
           type: 'success',
         });
-      })
-      .catch((error) => setError(error));
+      });
+    } catch (err) {
+      setError(err);
+    }
   };
 
   return (

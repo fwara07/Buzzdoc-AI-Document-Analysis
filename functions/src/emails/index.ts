@@ -25,9 +25,7 @@ export const sendWelcomeEmail = (user) => {
     },
   };
 
-  return postmarkClient
-    .sendEmailWithTemplate(emailTemplate)
-    .catch((e) => console.log(e));
+  return postmarkClient.sendEmailWithTemplate(emailTemplate);
 };
 
 // Sends email via HTTP. Can be called from frontend code.
@@ -60,10 +58,7 @@ export const sendTeamInviteEmail = functions.https.onCall(
       },
     };
 
-    await postmarkClient
-      .sendEmailWithTemplate(emailTemplate)
-      .catch((e) => console.log(e));
-
+    await postmarkClient.sendEmailWithTemplate(emailTemplate);
     return { success: true };
   }
 );

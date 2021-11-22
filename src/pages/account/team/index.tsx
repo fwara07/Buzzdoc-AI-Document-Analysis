@@ -70,17 +70,15 @@ const Team: React.FC = () => {
         teamName: team.name,
         teamId: team.id,
         teamOwnerName: user.name,
-      })
-        .then(() => {
-          setFormOpen(false);
-          setIsLoading(false);
-          addToast({
-            title: 'Invite is sent ✉️',
-            description: `An invitation email has been sent to ${data.email}`,
-            type: 'success',
-          });
-        })
-        .catch((error) => console.log(error));
+      }).then(() => {
+        setFormOpen(false);
+        setIsLoading(false);
+        addToast({
+          title: 'Invite is sent ✉️',
+          description: `An invitation email has been sent to ${data.email}`,
+          type: 'success',
+        });
+      });
     });
   };
 
@@ -110,9 +108,8 @@ const Team: React.FC = () => {
       (user) => user.email !== email
     );
     const updatedTeam = { ...team, users: updatedTeamMembers };
-    updateTeam(team.id, updatedTeam)
-      .catch((error) => setError(error))
-      .finally(() => {
+    try {
+      updateTeam(team.id, updatedTeam).finally(() => {
         setIsLoading(false);
         setShowConfirmModal(false);
         addToast({
@@ -121,6 +118,9 @@ const Team: React.FC = () => {
           type: 'success',
         });
       });
+    } catch (err) {
+      setError(err);
+    }
   };
 
   const handleChange = (value, member) => {
@@ -149,9 +149,8 @@ const Team: React.FC = () => {
       }
     });
     const updatedTeam = { ...team, users: updatedTeamMembers };
-    updateTeam(team.id, updatedTeam)
-      .catch((error) => setError(error))
-      .finally(() => {
+    try {
+      updateTeam(team.id, updatedTeam).finally(() => {
         setIsLoadingPerm(false);
         addToast({
           title: 'User Permissions Saved',
@@ -159,6 +158,9 @@ const Team: React.FC = () => {
           type: 'success',
         });
       });
+    } catch (err) {
+      setError(err);
+    }
   };
 
   return (
