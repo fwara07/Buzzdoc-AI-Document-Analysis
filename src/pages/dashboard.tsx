@@ -38,7 +38,7 @@ const DashboardPage: React.FC = () => {
   };
 
   const getDate = (date) => {
-    var time = new Date(date);
+    const time = new Date(date);
     console.log(date);
     return time.toDateString();
   };

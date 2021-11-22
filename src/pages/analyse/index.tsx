@@ -77,7 +77,7 @@ const AnalysePage: React.FC = () => {
       data['name'] = name;
       if (pdfUrl) {
         data['pdfUrl'] = pdfUrl;
-        let res = await createAnalysis({ name, pdfUrl });
+        const res = await createAnalysis({ name, pdfUrl });
         console.log(res);
         console.log(res);
         setIsLoading(false);

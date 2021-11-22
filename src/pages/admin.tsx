@@ -4,6 +4,8 @@ import config from 'cms/config';
 import HomePreview from 'cms/previews/HomePreview';
 import PostPreview from 'cms/previews/PostPreview';
 
+const LoadingComponent = () => <p>Loading...</p>;
+
 const CMS = dynamic(
   (): any =>
     import('netlify-cms-app').then((cms: any) => {
@@ -17,7 +19,7 @@ const CMS = dynamic(
       cms.registerPreviewTemplate('home', HomePreview);
       cms.registerPreviewTemplate('posts', PostPreview);
     }),
-  { ssr: false, loading: () => <p>Loading...</p> }
+  { ssr: false, loading: LoadingComponent }
 );
 
 const AdminPage: React.FC = () => {
