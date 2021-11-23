@@ -35,10 +35,6 @@ import {
   ToolbarProps,
   MoreActionsPopover,
 } from '@react-pdf-viewer/toolbar';
-import '@react-pdf-viewer/open/lib/styles/index.css';
-import '@react-pdf-viewer/highlight/lib/styles/index.css';
-import '@react-pdf-viewer/default-layout/lib/styles/index.css';
-import '@react-pdf-viewer/core/lib/styles/index.css';
 import { useToast } from 'hooks/useToast';
 import Link from 'next/link';
 import OpenAI from 'openai-api';
@@ -312,7 +308,7 @@ const AnalysisPage: React.FC = () => {
       console.log(props.selectedText + 'tl;dr:');
       const newString = props.selectedText.replace(/\s+/g, ' ').trim();
       const gptResponse = await openai.complete({
-        engine: 'ada',
+        engine: 'davinci',
         prompt: newString + 'tl;dr:',
         maxTokens: 125,
         temperature: 0.3,
