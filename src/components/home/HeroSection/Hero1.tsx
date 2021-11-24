@@ -21,7 +21,7 @@ const Hero1: React.FC<Props> = ({ title, description, image }): JSX.Element => {
             </button>
           </div>
         </div>
-        <div className="w-5/6 lg:max-w-lg lg:w-full md:w-1/2">
+        <div className="w-11/12 lg:max-w-lg lg:w-full md:w-1/2">
           <img
             className="object-cover transform skew-y-12 object-center rounded-lg"
             alt="hero"
