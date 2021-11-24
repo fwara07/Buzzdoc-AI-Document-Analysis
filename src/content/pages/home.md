@@ -1,8 +1,8 @@
 ---
 hero_version: 1
 hero_title: Get more with Buzzdoc Analysis
-hero_description: The perfect legal tool for analysing any legal document within minutes.
-hero_image: img/serverless-saas.jpg
+hero_description: The perfect tool for analysing any document in a matter of minutes.
+hero_image: img/hero1.png
 feature_version: 1
 feature_title: Our amazing features
 feature_description: Lorem ipsum dolor sit amet, consectetur adipiscing elit,
