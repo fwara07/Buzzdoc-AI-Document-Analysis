@@ -109,10 +109,6 @@ const EditAccount: React.FC = () => {
       });
   };
 
-  const submit = () => {
-    handleSubmit(onSubmit);
-  };
-
   return (
     <Layout>
       <div className="container max-w-6xl px-4 py-10 pb-12 mx-auto sm:px-6 lg:px-8">
@@ -131,7 +127,7 @@ const EditAccount: React.FC = () => {
             <AccountMenu />
           </div>
           <main className="hidden w-2/3 px-5 py-6 mx-auto overflow-hidden bg-white rounded-lg shadow-lg sm:block sm:px-6">
-            <form onSubmit={submit}>
+            <form onSubmit={handleSubmit(onSubmit)}>
               {error?.message && (
                 <div className="p-2 mb-4 text-center text-red-500 border border-red-600 border-dashed rounded">
                   <span>{error.message}</span>
