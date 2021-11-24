@@ -21,7 +21,7 @@ const HomePage: NextPage<Props> = ({ content }) => {
     <>
       <SEO />
       <Layout>
-        <div className="m-auto max-w-7xl">
+        <div className="">
           <HeroSection
             version={attributes.hero_version}
             title={attributes.hero_title}
