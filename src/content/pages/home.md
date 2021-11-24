@@ -1,7 +1,7 @@
 ---
 hero_version: 1
-hero_title: Get more with Buzzdoc Analysis
-hero_description: The perfect tool for analysing any document in a matter of minutes.
+hero_title: Save countless hours with Buzzdoc Analysis
+hero_description: Make life easier by using advanced AI tools to help analyse your documents faster and efficiently.
 hero_image: img/hero1.png
 feature_version: 1
 feature_title: Our amazing features
