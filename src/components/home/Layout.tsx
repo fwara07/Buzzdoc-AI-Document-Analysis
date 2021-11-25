@@ -9,13 +9,7 @@ interface Props {
 }
 
 const Layout: NextPage<Props> = ({ children }) => {
-  return (
-    <div className="min-h-screen">
-      <Header />
-      {children}
-      <Footer />
-    </div>
-  );
+  return <div className="">{children}</div>;
 };
 
 export default Layout;

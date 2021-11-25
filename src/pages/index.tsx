@@ -21,7 +21,7 @@ const HomePage: NextPage<Props> = ({ content }) => {
     <>
       <SEO />
       <Layout>
-        <div className="m-auto max-w-7xl">
+        <>
           <section className="relative w-full px-8 text-gray-700 bg-white body-font">
             <div className="container flex flex-col flex-wrap items-center justify-between py-5 mx-auto md:flex-row max-w-7xl">
               <a
@@ -974,7 +974,7 @@ const HomePage: NextPage<Props> = ({ content }) => {
               </div>
             </div>
           </section>
-        </div>
+        </>
       </Layout>
     </>
   );
