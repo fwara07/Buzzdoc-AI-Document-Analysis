@@ -27,84 +27,80 @@ const FeatureSection: React.FC<Props> = ({
   const FeatureList = components[version] || components[1];
 
   return (
-    <section className="py-20 bg-white">
-      <div className="flex flex-col px-8 mx-auto space-y-12 max-w-7xl xl:px-12">
-        <div className="relative">
-          <h2 className="w-full text-3xl font-bold text-center sm:text-4xl md:text-5xl">
-            {' '}
-            {'Level Up Your Designs'}
+    <section className="w-full bg-white pt-7 pb-7 md:pt-20 md:pb-24">
+      <div className="box-border flex flex-col items-center content-center px-8 mx-auto leading-6 text-black border-0 border-gray-300 border-solid md:flex-row max-w-7xl lg:px-16">
+        <div className="box-border relative w-full max-w-md px-4 mt-5 mb-4 -ml-5 text-center bg-no-repeat bg-contain border-solid md:ml-0 md:mt-0 md:max-w-none lg:mb-0 md:w-1/2 xl:pl-10">
+          <img
+            src="https://cdn.devdojo.com/images/december2020/productivity.png"
+            className="p-2 pl-6 pr-5 xl:pl-16 xl:pr-20 "
+          />
+        </div>
+
+        <div className="box-border order-first w-full text-black border-solid md:w-1/2 md:pl-10 md:order-none">
+          <h2 className="m-0 text-xl font-semibold leading-tight border-0 border-gray-300 lg:text-3xl md:text-2xl">
+            Boost Productivity
           </h2>
-          <p className="w-full py-8 mx-auto -mt-2 text-lg text-center text-gray-700 intro sm:max-w-3xl">
-            {
-              "Add some nice touches to your interface with our latest designs, components, and templates. We've crafted a beautiful user experience that your visitors will love."
-            }{' '}
+          <p className="pt-4 pb-8 m-0 leading-7 text-gray-700 border-0 border-gray-300 sm:pr-12 xl:pr-32 lg:text-lg">
+            Build an atmosphere that creates productivity in your organization
+            and your company culture.
           </p>
+          <ul className="p-0 m-0 leading-6 border-0 border-gray-300">
+            <li className="box-border relative py-1 pl-0 text-left text-gray-500 border-solid">
+              <span className="inline-flex items-center justify-center w-6 h-6 mr-2 text-white bg-indigo-600 rounded-full">
+                <span className="text-sm font-bold">✓</span>
+              </span>{' '}
+              Maximize productivity and growth
+            </li>
+            <li className="box-border relative py-1 pl-0 text-left text-gray-500 border-solid">
+              <span className="inline-flex items-center justify-center w-6 h-6 mr-2 text-white bg-indigo-600 rounded-full">
+                <span className="text-sm font-bold">✓</span>
+              </span>{' '}
+              Speed past your competition
+            </li>
+            <li className="box-border relative py-1 pl-0 text-left text-gray-500 border-solid">
+              <span className="inline-flex items-center justify-center w-6 h-6 mr-2 text-white bg-indigo-600 rounded-full">
+                <span className="text-sm font-bold">✓</span>
+              </span>{' '}
+              Learn the top techniques
+            </li>
+          </ul>
         </div>
-        <div className="flex flex-col mb-8 animated fadeIn sm:flex-row">
-          <div className="flex items-center mb-8 sm:w-1/2 md:w-5/12 sm:order-last">
-            <img
-              className="rounded-lg shadow-xl"
-              src="https://cdn.devdojo.com/images/december2020/dashboard-011.png"
-              alt=""
-            />
-          </div>
-          <div className="flex flex-col justify-center mt-5 mb-8 md:mt-0 sm:w-1/2 md:w-7/12 sm:pr-16">
-            <p className="mb-2 text-sm font-semibold leading-none text-left text-indigo-600 uppercase">
-              {'Drag-n-drop design'}
-            </p>
-            <h3 className="mt-2 text-2xl sm:text-left md:text-4xl">
-              {'Design Made Easy'}
-            </h3>
-            <p className="mt-5 text-lg text-gray-700 text md:text-left">
-              {
-                "Crafting your user experience has never been easier, with our intuitive drag'n drop interface you will be creating beatiful designs in no time."
-              }
-            </p>
-          </div>
+      </div>
+      <div className="box-border flex flex-col items-center content-center px-8 mx-auto mt-2 leading-6 text-black border-0 border-gray-300 border-solid md:mt-20 xl:mt-0 md:flex-row max-w-7xl lg:px-16">
+        <div className="box-border w-full text-black border-solid md:w-1/2 md:pl-6 xl:pl-32">
+          <h2 className="m-0 text-xl font-semibold leading-tight border-0 border-gray-300 lg:text-3xl md:text-2xl">
+            Automated Tasks
+          </h2>
+          <p className="pt-4 pb-8 m-0 leading-7 text-gray-700 border-0 border-gray-300 sm:pr-10 lg:text-lg">
+            Save time and money with our revolutionary services. We are the
+            leaders in the industry.
+          </p>
+          <ul className="p-0 m-0 leading-6 border-0 border-gray-300">
+            <li className="box-border relative py-1 pl-0 text-left text-gray-500 border-solid">
+              <span className="inline-flex items-center justify-center w-6 h-6 mr-2 text-white bg-indigo-600 rounded-full">
+                <span className="text-sm font-bold">✓</span>
+              </span>{' '}
+              Automated task management workflow
+            </li>
+            <li className="box-border relative py-1 pl-0 text-left text-gray-500 border-solid">
+              <span className="inline-flex items-center justify-center w-6 h-6 mr-2 text-white bg-indigo-600 rounded-full">
+                <span className="text-sm font-bold">✓</span>
+              </span>{' '}
+              Detailed analytics for your data
+            </li>
+            <li className="box-border relative py-1 pl-0 text-left text-gray-500 border-solid">
+              <span className="inline-flex items-center justify-center w-6 h-6 mr-2 text-white bg-indigo-600 rounded-full">
+                <span className="text-sm font-bold">✓</span>
+              </span>{' '}
+              Some awesome integrations
+            </li>
+          </ul>
         </div>
-        <div className="flex flex-col mb-8 animated fadeIn sm:flex-row">
-          <div className="flex items-center mb-8 sm:w-1/2 md:w-5/12">
-            <img
-              className="rounded-lg shadow-xl"
-              src="https://cdn.devdojo.com/images/december2020/dashboard-04.png"
-              alt=""
-            />
-          </div>
-          <div className="flex flex-col justify-center mt-5 mb-8 md:mt-0 sm:w-1/2 md:w-7/12 sm:pl-16">
-            <p className="mb-2 text-sm font-semibold leading-none text-left text-indigo-600 uppercase">
-              {'know your data'}
-            </p>
-            <h3 className="mt-2 text-2xl sm:text-left md:text-4xl">
-              {'Optimized For Conversions'}
-            </h3>
-            <p className="mt-5 text-lg text-gray-700 text md:text-left">
-              {
-                'Backed by data, these templates have been crafted for ultimate optimization. Now, converting your visitors into customers is easier than ever before.'
-              }
-            </p>
-          </div>
-        </div>
-        <div className="flex flex-col mb-8 animated fadeIn sm:flex-row">
-          <div className="flex items-center mb-8 sm:w-1/2 md:w-5/12 sm:order-last">
-            <img
-              className="rounded-lg shadow-xl"
-              src="https://cdn.devdojo.com/images/december2020/dashboard-03.png"
-              alt=""
-            />
-          </div>
-          <div className="flex flex-col justify-center mt-5 mb-8 md:mt-0 sm:w-1/2 md:w-7/12 sm:pr-16">
-            <p className="mb-2 text-sm font-semibold leading-none text-left text-indigo-600 uppercase">
-              {'Easy to customize'}
-            </p>
-            <h3 className="mt-2 text-2xl sm:text-left md:text-4xl">
-              {'Make It Your Own'}
-            </h3>
-            <p className="mt-5 text-lg text-gray-700 text md:text-left">
-              {
-                'All templates and components are fully customizable. You can use these templates to tell your personal story and convey your message.'
-              }
-            </p>
-          </div>
+        <div className="box-border relative w-full max-w-md px-4 mt-10 mb-4 text-center bg-no-repeat bg-contain border-solid md:mt-0 md:max-w-none lg:mb-0 md:w-1/2">
+          <img
+            src="https://cdn.devdojo.com/images/december2020/settings.png"
+            className="pl-4 sm:pr-10 xl:pl-10 lg:pr-32"
+          />
         </div>
       </div>
     </section>

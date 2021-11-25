@@ -6,7 +6,7 @@ interface Props {
 
 const Hero1: React.FC<Props> = ({ title, description, image }): JSX.Element => {
   return (
-    <section className="pl-2 pt-2text-gray-700 body-font">
+    <section className="pl-2 pt-2 text-gray-700 body-font">
       <div className="container flex flex-col items-center px-5 py-24 mx-auto md:flex-row">
         <div className="flex flex-col items-center mb-16 text-center lg:flex-grow md:w-1/2 lg:pr-24 md:pr-16 md:items-start md:text-left md:mb-0">
           <h1 className="mb-4 mb-8 text-3xl font-bold text-gray-800 title-font sm:text-6xl">
