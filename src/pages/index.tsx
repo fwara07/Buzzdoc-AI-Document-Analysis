@@ -28,6 +28,7 @@ const HomePage: NextPage<Props> = ({ content }) => {
             description={attributes.hero_description}
             image={attributes.hero_image}
           />
+
           <FeatureSection
             version={attributes.feature_version}
             title={attributes.feature_title}

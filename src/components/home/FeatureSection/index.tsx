@@ -27,80 +27,160 @@ const FeatureSection: React.FC<Props> = ({
   const FeatureList = components[version] || components[1];
 
   return (
-    <section className="w-full bg-white pt-7 pb-7 md:pt-20 md:pb-24">
-      <div className="box-border flex flex-col items-center content-center px-8 mx-auto leading-6 text-black border-0 border-gray-300 border-solid md:flex-row max-w-7xl lg:px-16">
-        <div className="box-border relative w-full max-w-md px-4 mt-5 mb-4 -ml-5 text-center bg-no-repeat bg-contain border-solid md:ml-0 md:mt-0 md:max-w-none lg:mb-0 md:w-1/2 xl:pl-10">
-          <img
-            src="https://cdn.devdojo.com/images/december2020/productivity.png"
-            className="p-2 pl-6 pr-5 xl:pl-16 xl:pr-20 "
-          />
-        </div>
-
-        <div className="box-border order-first w-full text-black border-solid md:w-1/2 md:pl-10 md:order-none">
-          <h2 className="m-0 text-xl font-semibold leading-tight border-0 border-gray-300 lg:text-3xl md:text-2xl">
-            Boost Productivity
-          </h2>
-          <p className="pt-4 pb-8 m-0 leading-7 text-gray-700 border-0 border-gray-300 sm:pr-12 xl:pr-32 lg:text-lg">
-            Build an atmosphere that creates productivity in your organization
-            and your company culture.
+    <section
+      id="features"
+      className="w-full bg-white pt-7 pb-7 md:pt-20 md:pb-24"
+    >
+      <div className="max-w-xl mb-10 md:mx-auto sm:text-center lg:max-w-2xl md:mb-12">
+        <div>
+          <p className="inline-block px-3 py-px mb-4 text-xs font-semibold tracking-wider text-green-900 uppercase rounded-full bg-green-400">
+            Our features
           </p>
-          <ul className="p-0 m-0 leading-6 border-0 border-gray-300">
-            <li className="box-border relative py-1 pl-0 text-left text-gray-500 border-solid">
-              <span className="inline-flex items-center justify-center w-6 h-6 mr-2 text-white bg-indigo-600 rounded-full">
-                <span className="text-sm font-bold">✓</span>
-              </span>{' '}
-              Maximize productivity and growth
-            </li>
-            <li className="box-border relative py-1 pl-0 text-left text-gray-500 border-solid">
-              <span className="inline-flex items-center justify-center w-6 h-6 mr-2 text-white bg-indigo-600 rounded-full">
-                <span className="text-sm font-bold">✓</span>
-              </span>{' '}
-              Speed past your competition
-            </li>
-            <li className="box-border relative py-1 pl-0 text-left text-gray-500 border-solid">
-              <span className="inline-flex items-center justify-center w-6 h-6 mr-2 text-white bg-indigo-600 rounded-full">
-                <span className="text-sm font-bold">✓</span>
-              </span>{' '}
-              Learn the top techniques
-            </li>
-          </ul>
         </div>
+        <h2 className="max-w-lg mb-6 font-sans text-3xl font-bold leading-none tracking-tight text-gray-900 sm:text-4xl md:mx-auto">
+          <span className="relative inline-block">
+            <svg
+              viewBox="0 0 52 24"
+              fill="currentColor"
+              className="absolute top-0 left-0 z-0 hidden w-32 -mt-8 -ml-20 text-blue-gray-100 lg:w-32 lg:-ml-28 lg:-mt-10 sm:block"
+            >
+              <defs>
+                <pattern
+                  id="18302e52-9e2a-4c8e-9550-0cbb21b38e55"
+                  x="0"
+                  y="0"
+                  width=".135"
+                  height=".30"
+                >
+                  <circle cx="1" cy="1" r=".7" />
+                </pattern>
+              </defs>
+              <rect
+                fill="url(#18302e52-9e2a-4c8e-9550-0cbb21b38e55)"
+                width="52"
+                height="24"
+              />
+            </svg>
+            <span className="relative">Analyzing</span>
+          </span>{' '}
+          documents has never been easier
+        </h2>
+        <p className="text-base text-gray-700 md:text-lg">
+          With our advanced AI analysis tools, you can now analyse documents up
+          to{' '}
+          <span className="bg-blue-400 px-2 font-bold text-black rounded-lg">
+            40%
+          </span>{' '}
+          faster than you would with other software.
+        </p>
       </div>
-      <div className="box-border flex flex-col items-center content-center px-8 mx-auto mt-2 leading-6 text-black border-0 border-gray-300 border-solid md:mt-20 xl:mt-0 md:flex-row max-w-7xl lg:px-16">
-        <div className="box-border w-full text-black border-solid md:w-1/2 md:pl-6 xl:pl-32">
-          <h2 className="m-0 text-xl font-semibold leading-tight border-0 border-gray-300 lg:text-3xl md:text-2xl">
-            Automated Tasks
-          </h2>
-          <p className="pt-4 pb-8 m-0 leading-7 text-gray-700 border-0 border-gray-300 sm:pr-10 lg:text-lg">
-            Save time and money with our revolutionary services. We are the
-            leaders in the industry.
-          </p>
-          <ul className="p-0 m-0 leading-6 border-0 border-gray-300">
-            <li className="box-border relative py-1 pl-0 text-left text-gray-500 border-solid">
-              <span className="inline-flex items-center justify-center w-6 h-6 mr-2 text-white bg-indigo-600 rounded-full">
-                <span className="text-sm font-bold">✓</span>
-              </span>{' '}
-              Automated task management workflow
-            </li>
-            <li className="box-border relative py-1 pl-0 text-left text-gray-500 border-solid">
-              <span className="inline-flex items-center justify-center w-6 h-6 mr-2 text-white bg-indigo-600 rounded-full">
-                <span className="text-sm font-bold">✓</span>
-              </span>{' '}
-              Detailed analytics for your data
-            </li>
-            <li className="box-border relative py-1 pl-0 text-left text-gray-500 border-solid">
-              <span className="inline-flex items-center justify-center w-6 h-6 mr-2 text-white bg-indigo-600 rounded-full">
-                <span className="text-sm font-bold">✓</span>
-              </span>{' '}
-              Some awesome integrations
-            </li>
-          </ul>
-        </div>
-        <div className="box-border relative w-full max-w-md px-4 mt-10 mb-4 text-center bg-no-repeat bg-contain border-solid md:mt-0 md:max-w-none lg:mb-0 md:w-1/2">
-          <img
-            src="https://cdn.devdojo.com/images/december2020/settings.png"
-            className="pl-4 sm:pr-10 xl:pl-10 lg:pr-32"
-          />
+      <div className="max-w-screen-xl p-4 bg-white dark:bg-gray-800 mx-auto px-4 sm:px-6 lg:px-8 relative py-26 lg:mt-20">
+        <div className="relative">
+          <div className="lg:grid lg:grid-flow-row-dense lg:grid-cols-2 lg:gap-8 lg:items-center">
+            <div className="lg:col-start-2 lg:max-w-2xl ml-auto pl-5">
+              <p className="text-base leading-6 text-indigo-500 font-semibold uppercase">
+                Fast and Efficient
+              </p>
+              <h4 className="mt-2 text-2xl leading-8 font-extrabold text-gray-900 dark:text-white sm:text-3xl sm:leading-9">
+                Completly understand your document without having to read it
+              </h4>
+              <p className="mt-6 text-lg leading-6 text-gray-500 dark:text-gray-300">
+                With the click of a button, you can use the following AI tools,
+                to quickly and effeciently undertand your document.
+              </p>
+              <ul className="mt-10 md:grid md:grid-cols-2 gap-6">
+                <li className="mt-6 lg:mt-0">
+                  <div className="flex">
+                    <span className="flex-shrink-0 flex items-center justify-center h-6 w-6 rounded-full bg-green-100 text-green-800 dark:text-green-500 drark:bg-transparent">
+                      <svg
+                        className="h-4 w-4"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clip-rule="evenodd"
+                        ></path>
+                      </svg>
+                    </span>
+                    <span className="ml-4 text-base leading-6 font-medium text-gray-500 dark:text-gray-200">
+                      <span className="bg-indigo-400 px-2 py-1 font-bold text-white rounded-lg">
+                        Simplify
+                      </span>{' '}
+                      text to a point where a 7 year old could understand
+                    </span>
+                  </div>
+                </li>
+                <li className="mt-6 lg:mt-0">
+                  <div className="flex">
+                    <span className="flex-shrink-0 flex items-center justify-center h-6 w-6 rounded-full bg-green-100 text-green-800 dark:text-green-500 drark:bg-transparent">
+                      <svg
+                        className="h-4 w-4"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clip-rule="evenodd"
+                        ></path>
+                      </svg>
+                    </span>
+                    <span className="ml-4 text-base leading-6 font-medium text-gray-500 dark:text-gray-200">
+                      <span className="bg-indigo-400 py-1 px-2 font-bold text-white rounded-lg">
+                        Summarize
+                      </span>{' '}
+                      any text
+                    </span>
+                  </div>
+                </li>
+                <li className="mt-6 lg:mt-0">
+                  <div className="flex">
+                    <span className="flex-shrink-0 flex items-center justify-center h-6 w-6 rounded-full bg-green-100 text-green-800 dark:text-green-500 drark:bg-transparent">
+                      <svg
+                        className="h-4 w-4"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clip-rule="evenodd"
+                        ></path>
+                      </svg>
+                    </span>
+                    <span className="ml-4 text-base leading-6 font-medium text-gray-500 dark:text-gray-200">
+                      <span className="bg-indigo-400 py-1 px-2 font-bold text-white rounded-lg">
+                        Extract
+                      </span>{' '}
+                      all the keywords
+                    </span>
+                  </div>
+                </li>
+                <li className="mt-6 lg:mt-0">
+                  <div className="flex">
+                    <span className="font-bold flex-shrink-0 flex items-center justify-center h-6 w-6 rounded-full bg-green-100 text-green-800 dark:text-green-500 drark:bg-transparent">
+                      !
+                    </span>
+                    <span className="ml-4 text-base leading-6 font-medium text-gray-500 dark:text-gray-200">
+                      Coming Soon: More AI tools,
+                    </span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div className="mt-10 lg:-mx-4 relative relative-20 lg:mt-0 lg:col-start-1">
+              <div className="relative space-y-4 mr-5">
+                <img
+                  className="relative object-cover object-center rounded-3xl"
+                  alt="hero"
+                  src="img/hero1.png"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
