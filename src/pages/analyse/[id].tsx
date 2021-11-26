@@ -318,6 +318,7 @@ const AnalysisPage: React.FC = () => {
         bestOf: 1,
         n: 1,
         stream: false,
+        stop: ['.'],
       });
       const summary: Summarizer = {
         id: ++summariesId,
@@ -1056,20 +1057,18 @@ const AnalysisPage: React.FC = () => {
           content: SummariesNotes,
           icon: (
             <svg
-              className="h-5 w-5 text-black"
-              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5"
               fill="none"
+              viewBox="0 0 24 24"
               stroke="currentColor"
-              strokeWidth="1"
-              strokeLinecap="round"
-              strokeLinejoin="round"
             >
-              {' '}
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />{' '}
-              <polyline points="14 2 14 8 20 8" />{' '}
-              <line x1="16" y1="13" x2="8" y2="13" />{' '}
-              <line x1="16" y1="17" x2="8" y2="17" />{' '}
-              <polyline points="10 9 9 9 8 9" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1}
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              />
             </svg>
           ),
           title: 'Summaries',
@@ -1078,17 +1077,18 @@ const AnalysisPage: React.FC = () => {
           content: explanationsNotes,
           icon: (
             <svg
-              className="h-5 w-5 text-black"
-              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5"
               fill="none"
+              viewBox="0 0 24 24"
               stroke="currentColor"
-              strokeWidth="1"
-              strokeLinecap="round"
-              strokeLinejoin="round"
             >
-              {' '}
-              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />{' '}
-              <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1}
+                d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"
+              />
             </svg>
           ),
           title: 'Explanations',
@@ -1097,22 +1097,18 @@ const AnalysisPage: React.FC = () => {
           content: keywordsNotes,
           icon: (
             <svg
-              className="h-5 w-5 text-black"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              strokeWidth="1.4"
-              stroke="currentColor"
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5"
               fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
             >
-              {' '}
-              <path stroke="none" d="M0 0h24v24H0z" />{' '}
-              <circle cx="8" cy="15" r="4" />{' '}
-              <line x1="10.85" y1="12.15" x2="19" y2="4" />{' '}
-              <line x1="18" y1="5" x2="20" y2="7" />{' '}
-              <line x1="15" y1="8" x2="17" y2="10" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1}
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+              />
             </svg>
           ),
           title: 'Keywords',
