@@ -366,8 +366,8 @@ const FeatureSection: React.FC = () => {
                       </div>
                       <div className="justify-self-center align-middle bg-green-600 bg-opacity-50 font-medium rounded-lg my-2 text-gray-100 text-center shadow-xl overflow-hidden">
                         <div className="mx-2 my-4">
-                          If you don't do a good job, we're not going to pay
-                          you.
+                          If you don&#39;t do a good job, we&#39;re not going to
+                          pay you.
                         </div>
                       </div>
                     </div>
