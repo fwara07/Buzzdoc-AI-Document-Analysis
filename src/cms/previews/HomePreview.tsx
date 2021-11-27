@@ -7,14 +7,6 @@ import PricingSection from 'components/home/PricingSection';
 import BlogSection from 'components/home/BlogSection';
 
 const HomePreview: ComponentType<any> = ({ entry, widgetsFor }) => {
-  const features = [];
-  widgetsFor('features').map((feature) => {
-    features.push({
-      name: feature?.getIn(['data', 'name']),
-      description: feature?.getIn(['data', 'description']),
-    });
-  });
-
   const steps = [];
   widgetsFor('steps').map((step) => {
     steps.push({
@@ -56,12 +48,7 @@ const HomePreview: ComponentType<any> = ({ entry, widgetsFor }) => {
         description={entry.getIn(['data', 'hero_description'])}
         image={entry.getIn(['data', 'hero_image'])}
       />
-      <FeatureSection
-        version={entry.getIn(['data', 'feature_version'])}
-        title={entry.getIn(['data', 'feature_title'])}
-        description={entry.getIn(['data', 'feature_description'])}
-        features={features}
-      />
+      <FeatureSection />
       <StepsSection
         version={entry.getIn(['data', 'steps_version'])}
         image={entry.getIn(['data', 'steps_image'])}
