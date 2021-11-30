@@ -3,7 +3,8 @@ export interface User {
   name: string;
   email: string;
   teamId: string;
+  credits: number;
   isTeamOwner: boolean;
   isPro: boolean;
-  isHobby: boolean;
+  isStandard: boolean;
 }

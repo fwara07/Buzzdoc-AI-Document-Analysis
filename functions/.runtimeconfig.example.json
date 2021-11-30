@@ -1,6 +1,6 @@
 {
   "client": {
-    "host": "http://localhost:3000"
+    "host": "https://www.buzzdoc.io/"
   },
   "oauth": {
     "client_id": "client_id",

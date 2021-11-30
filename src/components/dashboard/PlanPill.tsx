@@ -17,7 +17,7 @@ const PlanPill: React.FC = () => {
 
   const colors = () => {
     if (!plan || plan === 'Free') return 'bg-indigo-100 text-indigo-800';
-    if (plan === 'Hobby' || plan === 'Pro')
+    if (plan === 'Standard' || plan === 'Pro')
       return 'bg-green-100 text-green-800';
   };
 

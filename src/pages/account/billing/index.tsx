@@ -4,7 +4,7 @@ import AccountMenu from 'components/dashboard/AccountMenu';
 import BreadCrumbs from 'components/dashboard/BreadCrumbs';
 import PricingCard from 'components/dashboard/PricingCard';
 import StripeBillingButton from 'components/dashboard/BillingButton';
-import { PRO_PLAN, HOBBY_PLAN } from 'config/stripe';
+import { PRO_PLAN, STANDARD_PLAN } from 'config/stripe';
 
 const breadCrumbs = {
   back: {
@@ -43,13 +43,13 @@ const Billing: React.FC = () => {
             <AccountMenu />
           </div>
           <main className="hidden w-2/3 mx-auto sm:block">
-            {!auth.user?.isPro && !auth.user?.isHobby && (
+            {!auth.user?.isPro && !auth.user?.isStandard && (
               <div className="grid grid-cols-2 gap-4">
-                <PricingCard plan={HOBBY_PLAN} />
+                <PricingCard plan={STANDARD_PLAN} />
                 <PricingCard plan={PRO_PLAN} />
               </div>
             )}
-            {(auth.user.isPro || auth.user.isHobby) && (
+            {(auth.user.isPro || auth.user.isStandard) && (
               <div>
                 <div className="p-4 bg-green-100 rounded-md">
                   <div className="flex">
@@ -70,7 +70,7 @@ const Billing: React.FC = () => {
                       <h3 className="text-sm font-medium leading-5 text-green-800">
                         Your
                         <span className="font-bold">
-                          {auth.user.isPro ? ' Pro ' : ' Hobby '}
+                          {auth.user.isPro ? ' Pro ' : ' Standard '}
                         </span>
                         plan is currently active
                       </h3>

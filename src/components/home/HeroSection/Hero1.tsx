@@ -40,7 +40,7 @@ const Hero1: React.FC<Props> = ({ title, description, image }): JSX.Element => {
           </h1>
           <p className="mt-6 text-gray-500 dark:text-gray-300">{description}</p>
           <button className="px-6 py-2 mt-6 text-sm font-medium leading-5 text-center text-white capitalize bg-blue-600 rounded-lg hover:bg-blue-500 md:mx-0 md:w-auto focus:outline-none">
-            Start 14-Day free trial
+            Get Started
           </button>
           <p className="mt-3 text-sm text-gray-400 ">No credit card required</p>
         </div>

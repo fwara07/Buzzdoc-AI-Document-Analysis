@@ -38,9 +38,10 @@ import {
 import { useToast } from 'hooks/useToast';
 import Link from 'next/link';
 import OpenAI from 'openai-api';
+import { getPlan } from 'utils/getPlan';
+import { useAuth } from 'hooks/useAuth';
 
 const OPENAI_API_KEY = process.env.NEXT_PUBLIC_OPENAI_API_KEY;
-console.log(OPENAI_API_KEY);
 const openai = new OpenAI(OPENAI_API_KEY);
 
 interface Note {
@@ -87,18 +88,36 @@ interface Keywordz {
   quote: string;
 }
 
+interface RaiseQuestions {
+  // The generated unique identifier
+  id: number;
+  // The questions content
+  content: string;
+  // The list of highlight areas
+  highlightAreas: HighlightArea[];
+  // The selected text
+  quote: string;
+}
+
 const AnalysisPage: React.FC = () => {
   const { user } = useRequireAuth();
+  const { updateUser } = useAuth();
   const [pdfUrl, setPdfUrl] = useState('');
   const [message, setMessage] = useState('');
+  const [hasCredits, setHasCredits] = useState(true);
+  const [allowedCredits, setAllowedCredits] = useState(10);
+  const [analysis, setAnalysis] = useState();
+  const [plan, setPlan] = useState('');
   const [notes, setNotes] = useState<Note[]>([]);
   const [summaries, setSummaries] = useState<Summarizer[]>([]);
   const [explanations, setExplanations] = useState<Explainer[]>([]);
   const [keywords, setKeywords] = useState<Keywordz[]>([]);
+  const [questions, setQuestions] = useState<RaiseQuestions[]>([]);
   const [isSaved, setSaved] = useState(true);
   const [summaryLoader, setSummaryLoader] = useState(false);
   const [explainLoader, setExplainLoader] = useState(false);
   const [keywordLoader, setKeywordLoader] = useState(false);
+  const [questionLoader, setQuestionLoader] = useState(false);
   const [mode, setMode] = useState('note');
   const { addToast } = useToast();
   const { push } = useRouter();
@@ -110,17 +129,20 @@ const AnalysisPage: React.FC = () => {
   let summariesId = summaries.length;
   let explanationsId = explanations.length;
   let keywordsId = keywords.length;
+  let questionsId = questions.length;
 
   const noteEles: Map<number, HTMLElement> = new Map();
   const summariesEles: Map<number, HTMLElement> = new Map();
   const explanationsEles: Map<number, HTMLElement> = new Map();
   const keywordsEles: Map<number, HTMLElement> = new Map();
+  const questionsEles: Map<number, HTMLElement> = new Map();
 
   const [currentDoc, setCurrentDoc] = useState<PdfJs.PdfDocument | null>(null);
   const notesContainerRef = useRef<HTMLDivElement | null>(null);
   const summariesContainerRef = useRef<HTMLDivElement | null>(null);
   const explanationsContainerRef = useRef<HTMLDivElement | null>(null);
   const keywordsContainerRef = useRef<HTMLDivElement | null>(null);
+  const questionsContainerRef = useRef<HTMLDivElement | null>(null);
 
   const breadCrumbs = {
     back: {
@@ -150,6 +172,10 @@ const AnalysisPage: React.FC = () => {
       updateAnalysis(String(id), { 'tools.keywords': keywords });
       setSaved(true);
     }
+    if (questions !== []) {
+      updateAnalysis(String(id), { 'tools.questions': questions });
+      setSaved(true);
+    }
   };
 
   const handleDocumentLoad = (e: DocumentLoadEvent) => {
@@ -160,6 +186,7 @@ const AnalysisPage: React.FC = () => {
       setSummaries([]);
       setExplanations([]);
       setKeywords([]);
+      setQuestions([]);
     }
   };
 
@@ -230,17 +257,18 @@ const AnalysisPage: React.FC = () => {
               }}
             >
               <svg
-                className="h-5 w-5 text-black"
-                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-5 w-5"
                 fill="none"
+                viewBox="0 0 24 24"
                 stroke="currentColor"
-                strokeWidth="1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
               >
-                {' '}
-                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />{' '}
-                <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1}
+                  d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"
+                />
               </svg>
             </Button>
           </div>
@@ -282,6 +310,36 @@ const AnalysisPage: React.FC = () => {
         content={() => <div style={{ width: '100px' }}>Extract Keywords</div>}
         offset={{ left: 0, top: -8 }}
       />
+      <Tooltip
+        position={Position.TopCenter}
+        target={
+          <div className="ml-4">
+            <Button
+              onClick={() => {
+                setMode('question');
+                props.toggle();
+              }}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1}
+                  d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+            </Button>
+          </div>
+        }
+        content={() => <div style={{ width: '100px' }}>Raise Questions</div>}
+        offset={{ left: 0, top: -8 }}
+      />
     </div>
   );
 
@@ -303,97 +361,158 @@ const AnalysisPage: React.FC = () => {
     };
 
     const startSummarizer = async () => {
-      setSummaryLoader(true);
-      console.log('stating summarizer...');
-      console.log(props.selectedText + 'tl;dr:');
-      const newString = props.selectedText.replace(/\s+/g, ' ').trim();
-      const gptResponse = await openai.complete({
-        engine: 'davinci',
-        prompt: newString + 'tl;dr:',
-        maxTokens: 125,
-        temperature: 0.3,
-        topP: 1,
-        presencePenalty: 0,
-        frequencyPenalty: 0,
-        bestOf: 1,
-        n: 1,
-        stream: false,
-        stop: ['.'],
-      });
-      const summary: Summarizer = {
-        id: ++summariesId,
-        content: gptResponse.data.choices[0].text,
-        highlightAreas: props.highlightAreas,
-        quote: props.selectedText,
-      };
-      setSummaries(summaries.concat([summary]));
-      setSummaryLoader(false);
-      setSaved(false);
-      props.cancel();
-      console.log(gptResponse.data.choices[0].text);
+      if (allowedCredits <= user.credits) {
+        setHasCredits(false);
+      } else {
+        setSummaryLoader(true);
+        console.log('stating summarizer...');
+        console.log(props.selectedText + 'tl;dr:');
+        const newString = props.selectedText.replace(/\s+/g, ' ').trim();
+        const gptResponse = await openai.complete({
+          engine: 'davinci',
+          prompt: newString + 'tl;dr:',
+          maxTokens: 60,
+          temperature: 0.3,
+          topP: 1,
+          presencePenalty: 0,
+          frequencyPenalty: 0,
+          bestOf: 1,
+          n: 1,
+          stream: false,
+        });
+        const summary: Summarizer = {
+          id: ++summariesId,
+          content: gptResponse.data.choices[0].text,
+          highlightAreas: props.highlightAreas,
+          quote: props.selectedText,
+        };
+        const data = { credits: user.credits + 1 };
+        updateUser({ id: user.uid, data }).then((data) => console.log(data));
+        setSummaries(summaries.concat([summary]));
+        setSummaryLoader(false);
+        setSaved(false);
+        props.cancel();
+        console.log(gptResponse.data.choices[0].text);
+      }
     };
 
     const startExplainer = async () => {
-      setExplainLoader(true);
-      console.log('stating explantions...');
-      const newString = props.selectedText.replace(/\s+/g, ' ').trim();
-      const gptResponse = await openai.complete({
-        engine: 'davinci',
-        prompt:
-          'My second grader asked me what this passage means:\n"""\n' +
-          newString +
-          '\n"""\nI rephrased it for him, in plain language a second grader can understand:\n"""\n',
-        temperature: 0.5,
-        maxTokens: 100,
-        topP: 1,
-        frequencyPenalty: 0.2,
-        presencePenalty: 0,
-        n: 1,
-        stream: false,
-        stop: ['""'],
-      });
-      const explanation: Explainer = {
-        id: ++explanationsId,
-        content: gptResponse.data.choices[0].text,
-        highlightAreas: props.highlightAreas,
-        quote: props.selectedText,
-      };
-      setExplanations(explanations.concat([explanation]));
-      setExplainLoader(false);
-      setSaved(false);
-      props.cancel();
-      console.log(gptResponse.data.choices[0].text);
+      if (allowedCredits <= user.credits) {
+        setHasCredits(false);
+      } else {
+        setExplainLoader(true);
+        console.log('stating explantions...');
+        const newString = props.selectedText.replace(/\s+/g, ' ').trim();
+        const gptResponse = await openai.complete({
+          engine: 'davinci',
+          prompt:
+            'My second grader asked me what this passage means:\n"""\n' +
+            newString +
+            '\n"""\nI rephrased it for him, in plain language a second grader can understand:\n"""\n',
+          temperature: 0.5,
+          maxTokens: 100,
+          topP: 1,
+          frequencyPenalty: 0.2,
+          presencePenalty: 0,
+          n: 1,
+          stream: false,
+          stop: ['""'],
+        });
+        const explanation: Explainer = {
+          id: ++explanationsId,
+          content: gptResponse.data.choices[0].text,
+          highlightAreas: props.highlightAreas,
+          quote: props.selectedText,
+        };
+        const data = { credits: user.credits + 2 };
+        updateUser({ id: user.uid, data });
+        setExplanations(explanations.concat([explanation]));
+        setExplainLoader(false);
+        setSaved(false);
+        props.cancel();
+        console.log(gptResponse.data.choices[0].text);
+      }
     };
 
     const startKeywordz = async () => {
-      const newString = props.selectedText.replace(/\s+/g, ' ').trim();
-      console.log('Text: ' + newString + '\nKeywords:');
-      setKeywordLoader(true);
-      console.log('stating explantions...');
-      const gptResponse = await openai.complete({
-        engine: 'davinci',
-        prompt: 'Text: ' + newString + '\nKeywords:',
-        temperature: 0.3,
-        maxTokens: 60,
-        topP: 1,
-        frequencyPenalty: 0.8,
-        presencePenalty: 0,
-        stop: ['\n'],
-      });
-      const keyword: Keywordz = {
-        id: ++keywordsId,
-        content: gptResponse.data.choices[0].text.split(','),
-        highlightAreas: props.highlightAreas,
-        quote: props.selectedText,
-      };
-      setKeywords(keywords.concat([keyword]));
-      setKeywordLoader(false);
-      setSaved(false);
-      props.cancel();
-      console.log(gptResponse.data.choices[0].text);
+      if (allowedCredits <= user.credits) {
+        setHasCredits(false);
+      } else {
+        const newString = props.selectedText.replace(/\s+/g, ' ').trim();
+        setKeywordLoader(true);
+        const gptResponse = await openai.complete({
+          engine: 'davinci',
+          prompt: 'Text: ' + newString + '\nKeywords:',
+          temperature: 0.3,
+          maxTokens: 60,
+          topP: 1,
+          frequencyPenalty: 0.8,
+          presencePenalty: 0,
+          stop: ['\n'],
+        });
+        const keyword: Keywordz = {
+          id: ++keywordsId,
+          content: gptResponse.data.choices[0].text.split(','),
+          highlightAreas: props.highlightAreas,
+          quote: props.selectedText,
+        };
+        const data = { credits: user.credits + 1 };
+        updateUser({ id: user.uid, data });
+        setKeywords(keywords.concat([keyword]));
+        setKeywordLoader(false);
+        setSaved(false);
+        props.cancel();
+        console.log(gptResponse.data.choices[0].text);
+      }
     };
 
-    if (props.selectedText.length > 500) {
+    const startQuestions = async () => {
+      if (allowedCredits <= user.credits) {
+        setHasCredits(false);
+      } else {
+        const newString = props.selectedText.replace(/\s+/g, ' ').trim();
+        console.log(
+          'Generate a list of questions for this text: ' + newString + ':\n\n1.'
+        );
+        setQuestionLoader(true);
+        const gptResponse = await openai.complete({
+          engine: 'davinci-instruct-beta',
+          prompt:
+            'Generate a list of questions for this text: ' +
+            newString +
+            ':\n\n1.',
+          temperature: 0.8,
+          maxTokens: 64,
+          topP: 1,
+          frequencyPenalty: 0,
+          presencePenalty: 0,
+          stop: ['\n\n'],
+        });
+        const question: RaiseQuestions = {
+          id: ++keywordsId,
+          content: gptResponse.data.choices[0].text,
+          highlightAreas: props.highlightAreas,
+          quote: props.selectedText,
+        };
+        const data = { credits: user.credits + 2 };
+        updateUser({ id: user.uid, data });
+        setQuestions(questions.concat([question]));
+        setQuestionLoader(false);
+        setSaved(false);
+        props.cancel();
+        console.log(gptResponse.data.choices[0].text);
+      }
+    };
+
+    let textLength;
+    if (plan == 'Standard') {
+      textLength = 1000;
+    } else if (plan == 'Pro') {
+      textLength = 1500;
+    } else {
+      textLength = 500;
+    }
+    if (props.selectedText.length > textLength) {
       isDisabled = true;
     } else {
       isDisabled = false;
@@ -420,7 +539,7 @@ const AnalysisPage: React.FC = () => {
               <span
                 className={`${isDisabled ? 'text-red-600' : 'text-green-500'}`}
               >{`${props.selectedText.length}`}</span>
-              {`/500`}
+              {plan == 'Standard' ? '/1000' : plan == 'Pro' ? '/1500' : '/500'}
             </div>
             {isDisabled && (
               <div className="w-72 flex content-center justify-center text-base font-bold leading-7 text-gray-500 tracking-tighter overflow-ellipsis sm:text-xs sm:leading-9 sm:truncate">
@@ -485,7 +604,7 @@ const AnalysisPage: React.FC = () => {
               <span
                 className={`${isDisabled ? 'text-red-600' : 'text-green-500'}`}
               >{`${props.selectedText.length}`}</span>
-              {`/500`}
+              {plan == 'Standard' ? '/1000' : plan == 'Pro' ? '/1500' : '/500'}
             </div>
             {isDisabled && (
               <div className="w-72 flex content-center justify-center text-base font-bold leading-7 text-gray-500 tracking-tighter overflow-ellipsis sm:text-xs sm:leading-9 sm:truncate">
@@ -550,7 +669,7 @@ const AnalysisPage: React.FC = () => {
               <span
                 className={`${isDisabled ? 'text-red-600' : 'text-green-500'}`}
               >{`${props.selectedText.length}`}</span>
-              {`/500`}
+              {plan == 'Standard' ? '/1000' : plan == 'Pro' ? '/1500' : '/500'}
             </div>
             {isDisabled && (
               <div className="w-72 flex content-center text-center justify-center text-base font-bold leading-7 text-gray-500 tracking-tighter sm:text-xs sm:leading-9 sm:truncate">
@@ -598,6 +717,71 @@ const AnalysisPage: React.FC = () => {
                     </div>
                   )}
                   {keywordLoader ? `Processing` : `Extract`}
+                </button>
+              </div>
+              <button
+                onClick={props.cancel}
+                className="flex justify-center px-4 py-2 text-sm font-medium text-black transition duration-150 ease-in-out border border-transparent rounded-md bg-gray-300 hover:bg-gray-200 focus:outline-none focus:border-gray-400 focus:shadow-outline-gray active:bg-gray-400"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        ) : mode === 'question' ? (
+          <div>
+            <div className="flex content-center justify-center text-lg font-bold leading-7 text-gray-800 sm:text-base sm:leading-9 sm:truncate">
+              Text Length:&nbsp;
+              <span
+                className={`${isDisabled ? 'text-red-600' : 'text-green-500'}`}
+              >{`${props.selectedText.length}`}</span>
+              {plan == 'Standard' ? '/1000' : plan == 'Pro' ? '/1500' : '/500'}
+            </div>
+            {isDisabled && (
+              <div className="w-72 flex content-center text-center justify-center text-base font-bold leading-7 text-gray-500 tracking-tighter sm:text-xs sm:leading-9 sm:truncate">
+                <div className="mt-2 text-red-500">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-5 w-5"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </div>
+                You must&nbsp;
+                <div className="hover:underline no-underline text-blue-500">
+                  <Link href={'/account/billing'}>upgrade</Link>
+                </div>
+                &nbsp;to raise questions from more text.
+              </div>
+            )}
+            <div className="mt-4 flex content-center justify-center">
+              <div style={{ marginRight: '8px' }}>
+                <button
+                  disabled={isDisabled || questionLoader ? true : false}
+                  onClick={startQuestions}
+                  className={`flex justify-center px-4 py-2 text-sm font-medium text-white transition duration-150 ease-in-out border border-transparent rounded-md ${
+                    !isDisabled
+                      ? 'bg-royal-blue-600'
+                      : 'bg-gray-300 cursor-not-allowed'
+                  } ${
+                    !isDisabled && 'hover:bg-royal-blue-500'
+                  } focus:outline-none ${
+                    !isDisabled && 'focus:border-royal-blue-700'
+                  } focus:shadow-outline-royal-blue ${
+                    !isDisabled && 'active:bg-royal-blue-700'
+                  }`}
+                >
+                  {questionLoader && (
+                    <div className="flex justify-center items-center">
+                      <div className="animate-spin rounded-full h-5 w-5 border-t-2 mr-2 border-b-2 border-blue-600"></div>
+                    </div>
+                  )}
+                  {questionLoader ? `Processing` : `Raise Questions`}
                 </button>
               </div>
               <button
@@ -722,6 +906,29 @@ const AnalysisPage: React.FC = () => {
                     props.getCssProperties(area, props.rotation)
                   )}
                   onClick={() => jumpToKeyword(keyword)}
+                />
+              ))}
+          </Fragment>
+        );
+      })}
+      {questions.map((question) => {
+        console.log(question);
+        return (
+          <Fragment key={question.id}>
+            {question.highlightAreas
+              .filter((area) => area.pageIndex === props.pageIndex)
+              .map((area, idx) => (
+                <div
+                  key={idx}
+                  style={Object.assign(
+                    {},
+                    {
+                      background: 'purple',
+                      opacity: 0.4,
+                    },
+                    props.getCssProperties(area, props.rotation)
+                  )}
+                  onClick={() => jumpToQuestion(question)}
                 />
               ))}
           </Fragment>
@@ -894,6 +1101,7 @@ const AnalysisPage: React.FC = () => {
         </div>
       )}
       {keywords.map((keyword) => {
+        console.log(keyword);
         return (
           <div
             key={keyword.id}
@@ -926,6 +1134,66 @@ const AnalysisPage: React.FC = () => {
                 <ul className="list-disc list-inside">
                   {keyword.content.map((key, index) => (
                     <li key={key + `${index}`}>{key}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+
+  const QuestionsNotes = (
+    <div
+      ref={questionsContainerRef}
+      style={{
+        overflow: 'auto',
+        width: '100%',
+      }}
+    >
+      {questions.length === 0 && (
+        <div style={{ textAlign: 'center' }}>No Questions has been saved.</div>
+      )}
+      {questions.map((question) => {
+        return (
+          <div
+            key={question.id}
+            style={{
+              borderBottom: '1px solid rgba(0, 0, 0, .3)',
+              cursor: 'pointer',
+              padding: '8px',
+            }}
+            className="flex flex-col justify-center content-center text-center"
+            onClick={() => jumpToHighlightArea(question.highlightAreas[0])}
+            ref={(ref): void => {
+              questionsEles.set(question.id, ref as HTMLElement);
+            }}
+          >
+            <blockquote
+              className="truncate"
+              style={{
+                borderLeft: '2px solid rgba(0, 0, 0, 0.2)',
+                fontSize: '.75rem',
+                lineHeight: 1.5,
+                margin: '0 0 8px 0',
+                paddingLeft: '8px',
+                textAlign: 'justify',
+              }}
+            >
+              {question.quote}
+            </blockquote>
+            <div className="bg-pink-600 bg-opacity-50 font-medium rounded-lg my-2 text-gray-100 text-left shadow-xl overflow-hidden">
+              <div className="ml-4 mr-2 my-4">
+                <ul className="list-decimal list-inside">
+                  {question.content.split('\n').map((key, index) => (
+                    <li key={key + `${index}`}>
+                      {index === 0
+                        ? key
+                        : isNaN(Number(key[2])) || key === '.' || key === ' '
+                        ? key.slice(4)
+                        : key.slice(3)}
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -1113,6 +1381,26 @@ const AnalysisPage: React.FC = () => {
           ),
           title: 'Keywords',
         },
+        {
+          content: QuestionsNotes,
+          icon: (
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1}
+                d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          ),
+          title: 'Questions',
+        },
       ]),
   });
 
@@ -1158,11 +1446,38 @@ const AnalysisPage: React.FC = () => {
     }
   };
 
+  const jumpToQuestion = (question: RaiseQuestions) => {
+    activateTab(7);
+    const questionsContainer = questionsContainerRef.current;
+    if (questionsEles.has(question.id) && questionsContainer) {
+      questionsContainer.scrollTop = questionsEles
+        .get(question.id)
+        .getBoundingClientRect().top;
+    }
+  };
+
   useEffect(() => {
     if (user?.uid) {
       console.log(user);
       try {
         getAnalysis(String(id)).then((data) => {
+          setAnalysis(data);
+          getPlan(user).then((plan) => {
+            setPlan(plan);
+            let amount;
+            if (plan === 'Standard') {
+              amount = 150;
+              setAllowedCredits(150);
+            } else {
+              amount = 300;
+              setAllowedCredits(300);
+            }
+            if (user.credits >= amount) {
+              setHasCredits(false);
+            } else {
+              setHasCredits(true);
+            }
+          });
           console.log(data);
           setPdfUrl(data.pdfUrl);
           const notes = data['tools']['notes'];
@@ -1188,6 +1503,15 @@ const AnalysisPage: React.FC = () => {
             setKeywords(keywords.slice(1));
           } else {
             setKeywords(keywords);
+          }
+          let questions = data['tools']['questions'];
+          if (questions === undefined) {
+            questions = [];
+          }
+          if (questions[0] === null) {
+            setQuestions(questions.slice(1));
+          } else {
+            setQuestions(questions);
           }
           console.log(notes);
         });
@@ -1220,17 +1544,51 @@ const AnalysisPage: React.FC = () => {
         </header>
 
         <div className="w-full p-0 h-screen overflowx-hidden bg-white rounded-lg shadow-md">
-          <Worker workerUrl="https://unpkg.com/pdfjs-dist@2.6.347/build/pdf.worker.min.js">
-            {pdfUrl === '' || pdfUrl === undefined || pdfUrl === null ? (
-              <h2 className="text-2xl font-bold leading-7 text-gray-800 sm:text-3xl sm:leading-9 sm:truncate"></h2>
-            ) : (
-              <Viewer
-                fileUrl={pdfUrl}
-                plugins={[defaultLayoutPluginInstance, highlightPluginInstance]}
-                onDocumentLoad={handleDocumentLoad}
-              />
-            )}
-          </Worker>
+          {hasCredits ? (
+            <Worker workerUrl="https://unpkg.com/pdfjs-dist@2.6.347/build/pdf.worker.min.js">
+              {pdfUrl === '' || pdfUrl === undefined || pdfUrl === null ? (
+                <h2 className="text-2xl font-bold leading-7 text-gray-800 sm:text-3xl sm:leading-9 sm:truncate"></h2>
+              ) : (
+                <Viewer
+                  fileUrl={pdfUrl}
+                  plugins={[
+                    defaultLayoutPluginInstance,
+                    highlightPluginInstance,
+                  ]}
+                  onDocumentLoad={handleDocumentLoad}
+                />
+              )}
+            </Worker>
+          ) : (
+            <div className="flex h-4/5 justify-center items-center">
+              <div className="text-center">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-36 w-36 mx-auto"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1}
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                  />
+                </svg>
+                <div className="text-center text-2xl text-gray-600 mb-10">
+                  You are out of credits.<br></br> Please upgrade to get more
+                  credits.
+                </div>
+                <a
+                  href="/account/billing"
+                  className="px-6 py-2 mt-12 text-sm font-medium leading-5 text-center text-white capitalize bg-blue-600 rounded-lg hover:bg-blue-500 md:mx-0 md:w-auto focus:outline-none"
+                >
+                  Upgrade
+                </a>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </Layout>

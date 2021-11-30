@@ -23,8 +23,8 @@ const createCheckoutSession = async (
       },
     ],
     mode: 'subscription',
-    success_url: `https://demo.serverless.page/account/billing/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `https://demo.serverless.page/account/billing/cancel?session_id={CHECKOUT_SESSION_ID}`,
+    success_url: `https://www.buzzdoc.io/account/billing/success?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `https://www.buzzdoc.io/account/billing/cancel?session_id={CHECKOUT_SESSION_ID}`,
   });
 
   return session;

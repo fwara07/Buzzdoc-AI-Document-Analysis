@@ -75,6 +75,8 @@ const useAuthProvider = () => {
             email,
             name,
             teamId: teamId || '',
+            credits: 0,
+            creationDate: new Date(),
           });
         });
     } catch (error) {

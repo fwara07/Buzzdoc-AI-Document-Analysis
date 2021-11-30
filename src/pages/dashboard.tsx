@@ -5,19 +5,33 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { getAllUserAnalysis } from 'services/analysis';
 import Link from 'next/dist/client/link';
+import { getPlan } from 'utils/getPlan';
+import { useAuth } from 'hooks/useAuth';
 
 const DashboardPage: React.FC = () => {
   const [userAnalysis, setUserAnalysis] = useState([]);
+  const [plan, setPlan] = useState('');
   const { user } = useRequireAuth();
+  const { updateUser } = useAuth();
   console.log(user);
   console.log(user);
   useEffect(() => {
     if (user?.uid) {
       console.log(user);
+      var date = new Date(user.creationDate);
+      date.setDate(date.getDate() + 30);
+      console.log(date);
+      const nowDate = new Date();
+      console.log(nowDate);
+      if (nowDate >= date) {
+        const data = { credits: 0 };
+        updateUser({ id: user.uid, data });
+      }
       getAllUserAnalysis(user.uid).then((data) => {
         console.log(data);
         setUserAnalysis(data);
       });
+      getPlan(user).then((plan) => setPlan(plan));
     }
   }, [user?.uid]);
 
@@ -37,10 +51,42 @@ const DashboardPage: React.FC = () => {
     return `Good evening, ${user.name}`;
   };
 
+  const getCredits = (analysis) => {
+    console.log(analysis);
+    let credits = 0;
+    if (analysis.tools.summaries[0] !== null) {
+      credits = credits + analysis.tools.summaries.length;
+    }
+    if (analysis.tools.explainations[0] !== null) {
+      credits = credits + analysis.tools.explainations.length;
+    }
+    if (analysis.tools.keywords[0] !== null) {
+      credits = credits + analysis.tools.keywords.length;
+    }
+    if (analysis.tools.hasOwnProperty('questions')) {
+      if (analysis.tools.questions[0] !== null) {
+        credits = credits + analysis.tools.questions.length;
+      }
+    }
+    if (analysis.tools.notes[0] !== null) {
+      credits = credits + analysis.tools.notes.length;
+    }
+    return credits;
+  };
+
   const getDate = (date) => {
     const time = new Date(date);
     console.log(date);
     return time.toDateString();
+  };
+
+  const getMinutesSaved = (user) => {
+    const credits = user.credits;
+    if (credits == 0) {
+      return 0;
+    } else {
+      return credits * 4 + (credits - 1);
+    }
   };
 
   const breadCrumbs = {
@@ -97,7 +143,7 @@ const DashboardPage: React.FC = () => {
                       </dt>
                       <dd>
                         <div className="text-lg font-bold text-gray-900">
-                          245
+                          {getMinutesSaved(user)}
                         </div>
                       </dd>
                     </dl>
@@ -131,7 +177,7 @@ const DashboardPage: React.FC = () => {
                       </dt>
                       <dd>
                         <div className="text-lg font-bold text-gray-900">
-                          90
+                          {userAnalysis.length}
                         </div>
                       </dd>
                     </dl>
@@ -165,7 +211,12 @@ const DashboardPage: React.FC = () => {
                       </dt>
                       <dd>
                         <div className="text-lg font-bold text-gray-900">
-                          6/10
+                          {user.credits}/
+                          {plan == 'Standard'
+                            ? '150'
+                            : plan == 'Pro'
+                            ? '300'
+                            : '10'}
                         </div>
                       </dd>
                     </dl>
@@ -214,7 +265,7 @@ const DashboardPage: React.FC = () => {
                             scope="col"
                             className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                           >
-                            Status
+                            Credits
                           </th>
                           <th scope="col" className="relative px-6 py-3">
                             <span className="sr-only">Edit</span>
@@ -259,11 +310,9 @@ const DashboardPage: React.FC = () => {
                             </td>
                             <td className="px-6 py-4 whitespace-nowrap">
                               <span
-                                className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-${
-                                  analysis.completed ? 'blue' : 'green'
-                                }-800`}
+                                className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800`}
                               >
-                                {analysis.completed ? 'Completed' : 'Active'}
+                                {getCredits({ ...analysis })}
                               </span>
                             </td>
                             <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">

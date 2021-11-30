@@ -130,7 +130,7 @@ const AnalysePage: React.FC = () => {
           <div className="mt-2 md:flex md:items-center md:justify-between">
             <div className="flex-1 min-w-0">
               <h2 className="text-2xl font-bold leading-7 text-gray-800 sm:text-3xl sm:leading-9 sm:truncate">
-                Legal Document Analysis
+                Create Analysis
               </h2>
             </div>
           </div>

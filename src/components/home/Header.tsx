@@ -52,7 +52,7 @@ const Header = (): JSX.Element => {
     //     </div>
     //   </div>
     // </header>
-    <nav className="m-auto  max-w-7xl container p-6 mx-auto lg:flex lg:justify-between lg:items-center">
+    <nav className="m-auto max-w-7xl container p-6 mx-auto lg:flex lg:justify-between lg:items-center">
       <div className="flex items-center justify-between">
         <div>
           <a

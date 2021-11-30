@@ -1,12 +1,12 @@
 import * as functions from 'firebase-functions';
 import Stripe from 'stripe';
 import { catchErrors, getUID } from '../helpers';
-import { stripe } from '../config';
+import { proProductId, standardProductId, stripe } from '../config';
 import { getCustomerId } from './customers';
 
 interface Subscription {
   isPro: boolean;
-  isHobby: boolean;
+  isStandard: boolean;
   subscriptionActive: boolean;
   subscription: {
     status: string;
@@ -33,10 +33,10 @@ export const subscriptionStatus = (
   return {
     subscriptionActive: subscription.status === 'active',
     isPro:
-      subscription.plan?.product === 'prod_HZuU1aPAqyJI2D' &&
+      subscription.plan?.product === proProductId &&
       subscription.status === 'active',
-    isHobby:
-      subscription.plan?.product === 'prod_HXISyTxcEgcoch' &&
+    isStandard:
+      subscription.plan?.product === standardProductId &&
       subscription.status === 'active',
     subscription: {
       cancelAtPeriodEnd: subscription.cancel_at_period_end,

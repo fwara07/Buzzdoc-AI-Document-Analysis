@@ -181,7 +181,7 @@ const Team: React.FC = () => {
             <AccountMenu />
           </div>
           <main className="hidden w-2/3 mx-auto sm:block">
-            {!team && (
+            {/* {!team && (
               <Spinner width="30" className="m-auto mt-6 animate-spin" />
             )}
             {team && (
@@ -196,7 +196,7 @@ const Team: React.FC = () => {
                       <p>{`Team ID: ${team.id}`}</p>
                       <p>{`Team Slug: ${team.slug}`}</p>
                       <p>{`Team Member Count: ${team.users.length}`}</p>
-                      <p>{`Invite link: http://localhost:3000/signup?teamId=${team.id}`}</p>
+                      <p>{`Invite link: https://www.buzzdoc.io/signup?teamId=${team.id}`}</p>
                     </div>
                   </div>
                   <div className="pt-5 border-t border-gray-200">
@@ -424,7 +424,28 @@ const Team: React.FC = () => {
                   </div>
                 </div>
               </div>
-            )}
+            )} */}
+            <div className="flex h-96 rounded-lg shadow-lg justify-center bg-white my-auto items-center">
+              <div className="text-center">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-36 w-36 mx-auto"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1}
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                  />
+                </svg>
+                <div className="text-center text-2xl text-gray-600 mb-10">
+                  Coming Soon
+                </div>
+              </div>
+            </div>
           </main>
         </div>
       </div>

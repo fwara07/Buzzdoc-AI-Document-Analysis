@@ -12,6 +12,6 @@ export const getPlan = async (user: User): Promise<string> => {
   }
 
   if (teamOwner.isPro) return 'Pro';
-  if (teamOwner.isHobby) return 'Hobby';
+  if (teamOwner.isStandard) return 'Standard';
   return 'Free';
 };

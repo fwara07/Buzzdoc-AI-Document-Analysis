@@ -40,18 +40,6 @@ const HomePage: NextPage<Props> = ({ content }) => {
             description={attributes.pricing_description}
             plans={attributes.plans}
           />
-          <TeamSection
-            version={attributes.team_version}
-            title={attributes.team_title}
-            description={attributes.team_description}
-            team={attributes.team}
-          />
-          <BlogSection
-            version={attributes.blog_version}
-            title={attributes.blog_title}
-            description={attributes.blog_description}
-            slugs={attributes.posts}
-          />
         </div>
       </Layout>
     </>

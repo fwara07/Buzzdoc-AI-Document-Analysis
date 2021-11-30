@@ -1,31 +1,32 @@
-export const HOBBY_PLAN = {
-  nickname: 'monthly',
-  price: 29,
-  priceId: 'price_1JtJWFEt1faW37yNXHQBhimP',
+export const STANDARD_PLAN = {
+  nickname: 'standard',
+  price: 25,
+  priceId: 'price_1K0whcEt1faW37yNEcM71Fyp',
   description:
-    'Blue bottle crucifix vinyl post-ironic four dollar toast vegan taxidermy. Gastropub indxgo juice poutine, ramps microdosing banh mi pug VHS try-hard.',
-  title: 'Monthly Plan',
+    'Get access and start using our set of AI powerd tools to analyse documents.',
+  title: 'Standard Plan',
   usps: [
-    'Fingerstache disrupt',
-    'Franzen hashtag',
-    'Tilde art party',
-    'Banh mi cornhole',
+    '150 credits',
+    '1000 characters',
+    '330 words',
+    '749 minutes saved',
+    'Access to all tools',
   ],
 };
 
 export const PRO_PLAN = {
-  nickname: 'annual',
-  price: 300,
-  priceId: 'price_1JtJWFEt1faW37yNIRR7xD1z',
+  nickname: 'pro',
+  price: 45,
+  priceId: 'price_1K0yutEt1faW37yNapLCK3MV',
   description:
-    'Blue bottle crucifix vinyl post-ironic four dollar toast vegan taxidermy. Gastropub indxgo juice poutine, ramps microdosing banh mi pug VHS try-hard.',
-  title: 'Annual Plan',
+    'Professionals seriously considering intergrating Buzzdoc into their work flow.',
+  title: 'Pro Plan',
   usps: [
-    'Fingerstache disrupt',
-    'Franzen hashtag',
-    'Tilde art party',
-    'Banh mi cornhole',
-    'Waistcoat squid hexagon',
-    'Pinterest occupy authentic',
+    '300 credits',
+    '1500 characters',
+    '500 words',
+    '1499 minutes saved',
+    'Access to all tools',
+    'Early access to new features',
   ],
 };

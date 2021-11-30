@@ -14,7 +14,7 @@ export const stripePublishableKey = functions.config().stripe.publishable_key;
 export const stripeWebhookSecret = functions.config().stripe.webhook_secret;
 
 // Define Stripe product ids. Used to in subscriptionStatus helper function to set isPro or isHobby on user document
-export const hobbyProductId = functions.config().stripe.hobby_product_id;
+export const standardProductId = functions.config().stripe.standard_product_id;
 export const proProductId = functions.config().stripe.pro_product_id;
 
 // Initialize Stripe

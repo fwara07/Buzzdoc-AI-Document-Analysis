@@ -16,42 +16,8 @@ export const createAnalysis = async (data: {
     summaries: [null],
     keywords: [null],
     explainations: [null],
+    questions: [null],
     notes: [null],
-    checkList: {
-      General: {
-        'Are the parties properly identified?': false,
-        'Are any capitalized terms not defined?': false,
-        'Are the signature blocks correct?': false,
-        'Are references to exhibits and schedules correct? Are they attached?': false,
-        'Have you double checked all mathematical formulas?': false,
-      },
-      'Term & Termination': {
-        'Is the term and expiration identified?': false,
-        'Can you terminate early?': false,
-        'Can the other party terminate early?': false,
-        'What are the rights of the parties following an early termination?': false,
-      },
-      'Action Terms': {
-        'Are your performance obligations accurate?': false,
-        'Are the other party’s performance obligations accurate?': false,
-        'Are the payment terms accurate?': false,
-        'Are the payment dates and payment methods accurate?': false,
-        'Are expenses reimbursable?': false,
-      },
-      'Other Legal Terms (may not apply)': {
-        'Is there a well-drafted confidentiality provision?': false,
-        'Is there a non-compete and/or non-solicitation?': false,
-        'Who will own the intellectual property created under the agreement?': false,
-        'Are indemnifications provided?': false,
-        'Is insurance required? Should it be?': false,
-      },
-      'Boilerplate Provisions': {
-        'Are the “boilerplate” provisions present?': false,
-        'Do you agree to the governing law, jurisdiction, and venue?': false,
-        'Do you want an attorneys fee provision?': false,
-        'If the agreement is an MSA to which SOWs will be attached, is it clear which precedes the other if the MSA and SOW have conflicting terms?': false,
-      },
-    },
   };
   // alert(JSON.stringify({ id, name, pdfUrl, ownerId, tools }));
   try {
