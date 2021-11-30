@@ -18,7 +18,7 @@ const DashboardPage: React.FC = () => {
   useEffect(() => {
     if (user?.uid) {
       console.log(user);
-      var date = new Date(user.creationDate);
+      let date = new Date(user.creationDate);
       date.setDate(date.getDate() + 30);
       console.log(date);
       const nowDate = new Date();

@@ -489,7 +489,7 @@ const AnalysisPage: React.FC = () => {
           stop: ['\n\n'],
         });
         const question: RaiseQuestions = {
-          id: ++keywordsId,
+          id: ++questionsId,
           content: gptResponse.data.choices[0].text,
           highlightAreas: props.highlightAreas,
           quote: props.selectedText,
