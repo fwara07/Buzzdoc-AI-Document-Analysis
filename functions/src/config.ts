@@ -9,7 +9,8 @@ db.settings({ timestampsInSnapshots: true });
 // Set environment variables
 import * as functions from 'firebase-functions';
 export const stripeTestKey = functions.config().stripe.test_key;
-export const stripeSecretKey = stripeTestKey; // TODO Replace test key with production key
+export const stripeProductionKey = functions.config().stripe.production_key;
+export const stripeSecretKey = stripeProductionKey; // TODO Replace test key with production key
 export const stripePublishableKey = functions.config().stripe.publishable_key;
 export const stripeWebhookSecret = functions.config().stripe.webhook_secret;
 
