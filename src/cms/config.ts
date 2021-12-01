@@ -5,13 +5,13 @@ export default {
     repo: 'fwara07/buzzdoc',
     branch: 'master',
     squash_merges: true,
-    base_url: 'https://us-central1-serverless-saas.cloudfunctions.net/',
+    base_url: 'https://us-central1-buzzdoc.cloudfunctions.net/',
     auth_endpoint: '/oauthAuthorize',
   },
   media_folder: 'public/img',
   public_folder: 'img',
-  logo_url: 'https://demo.serverless.page/img/logo-cms.jpg',
-  site_url: 'https://demo.serverless.page',
+  logo_url: 'https://www.buzzdoc.io/img/logo-cms.jpg',
+  site_url: 'https://www.buzzdoc.io',
   collections: [
     {
       name: 'pages',

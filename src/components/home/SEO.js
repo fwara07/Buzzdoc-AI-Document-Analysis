@@ -2,35 +2,19 @@ import Head from 'next/head';
 
 const SEO = () => (
   <Head>
-    <title>Serverless SaaS</title>
+    <title>Buzzdoc Analysis</title>
     <meta
       name="description"
-      content="Serverless SaaS is aiming to be the perfect starting point for your next React app to build full-stack applications. Save time and skip implementing authentication, payments, teams, etc."
+      content="Buzzdoc is aiming to be the perfect document analysis tool for your documents to ensure and easy and efficient analysis. Save countless hours with Buzzdoc Analysis."
     ></meta>
-    <meta
-      content="https://serverlesssaas.com/img/serverless-saas.png"
-      property="og:image"
-    ></meta>
-    <meta content="https://serverlesssaas.com" property="og:url"></meta>
+    <meta content="https://buzzdoc.io/img/hero1.png" property="og:image"></meta>
+    <meta content="https://buzzdoc.io" property="og:url"></meta>
     <meta content="website" property="og:type"></meta>
-    <meta content="Serverless SaaS Boilerplate" property="og:title"></meta>
+    <meta content="Buzzdoc Document Analysis" property="og:title"></meta>
     <meta
-      content="Serverless SaaS is aiming to be the perfect starting point for your next React app to build full-stack applications. Save time and skip implementing authentication, payments, teams, etc."
+      content="Buzzdoc is aiming to be the perfect document analysis tool for your documents to ensure and easy and efficient analysis. Save countless hours with Buzzdoc Analysis."
       property="og:description"
     ></meta>
-
-    {/* Twitter */}
-    <meta name="twitter:title" content="Serverless SaaS Boilerplate"></meta>
-    <meta
-      name="twitter:description"
-      content="Serverless SaaS is aiming to be the perfect starting point for your next React app to build full-stack applications. Save time and skip implementing authentication, payments, teams, etc."
-    ></meta>
-    <meta
-      name="twitter:image"
-      content="https://serverlesssaas.com/img/serverless-saas.png"
-    ></meta>
-    <meta name="twitter:card" content="summary_large_image"></meta>
-    <meta name="twitter:image:alt" content="Serverless SaaS"></meta>
 
     {/* Favicon */}
     <link

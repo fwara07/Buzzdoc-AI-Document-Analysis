@@ -43,8 +43,8 @@ export const DashboardHeader: React.FC = () => {
                 <a href="" className="flex">
                   <img
                     className="w-auto h-8 sm:h-10"
-                    src="/img/logo.png"
-                    alt="Serverless SaaS Boilerplate"
+                    src="/img/buzzdoclogofinal.png"
+                    alt="Buzzdoc Logo"
                   />
                 </a>
               </Link>
