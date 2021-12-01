@@ -39,6 +39,22 @@ const Footer = (): JSX.Element => {
               Contact
             </a>
           </div>
+          <div className="px-5 py-2">
+            <a
+              href="https://www.privacypolicygenerator.info/live.php?token=nEW3wZQ2sEIiSUIKaZF2PwSO3gP9hJ5T"
+              className="text-base leading-6 text-gray-600 hover:text-gray-800"
+            >
+              Privacy
+            </a>
+          </div>
+          <div className="px-5 py-2">
+            <a
+              href="https://www.termsandconditionsgenerator.com/live.php?token=ICCUemDLblmKolIB6LtyHiAcRiO5TIGm"
+              className="text-base leading-6 text-gray-600 hover:text-gray-800"
+            >
+              Terms
+            </a>
+          </div>
         </nav>
         <div className="mt-8 text-gray-800 text-sm flex justify-center">
           © 2021 Buzzdoc. All Rights Reserved.
