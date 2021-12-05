@@ -26,7 +26,7 @@
     "@heroicons/react": "^1.0.5",
     "@react-pdf-viewer/core": "^2.10.1",
     "@react-pdf-viewer/default-layout": "^2.10.0",
-    "@react-pdf-viewer/highlight": "^2.10.0",
+    "@react-pdf-viewer/highlight": "^2.11.0",
     "@react-pdf-viewer/thumbnail": "^2.11.0",
     "@react-pdf-viewer/toolbar": "^2.10.1",
     "@stripe/stripe-js": "1.9.0",
