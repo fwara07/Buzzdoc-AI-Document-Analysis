@@ -1,6 +1,6 @@
 {
-  "name": "Serverless SaaS Boilerplate",
-  "short_name": "Serverless SaaS",
+  "name": "Buzzdoc Document Analysis",
+  "short_name": "Buzzdoc",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
