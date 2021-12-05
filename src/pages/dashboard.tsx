@@ -17,21 +17,23 @@ const DashboardPage: React.FC = () => {
   console.log(user);
   useEffect(() => {
     if (user?.uid) {
+      getPlan(user).then((plan) => setPlan(plan));
       console.log(user);
-      const date = new Date(user.creationDate);
-      date.setDate(date.getDate() + 30);
-      console.log(date);
-      const nowDate = new Date();
-      console.log(nowDate);
-      if (nowDate >= date) {
-        const data = { credits: 0 };
-        updateUser({ id: user.uid, data });
+      if (plan == 'Standard' || plan == 'Pro') {
+        const date = new Date(user.creationDate);
+        date.setDate(date.getDate() + 30);
+        console.log(date);
+        const nowDate = new Date();
+        console.log(nowDate);
+        if (nowDate >= date) {
+          const data = { credits: 0 };
+          updateUser({ id: user.uid, data });
+        }
       }
       getAllUserAnalysis(user.uid).then((data) => {
         console.log(data);
         setUserAnalysis(data);
       });
-      getPlan(user).then((plan) => setPlan(plan));
     }
   }, [user?.uid]);
 
@@ -85,7 +87,13 @@ const DashboardPage: React.FC = () => {
     if (credits == 0) {
       return 0;
     } else {
-      return credits * 4 + (credits - 1);
+      if (plan === 'Standard') {
+        return (credits * 1000) / 100;
+      } else if (plan === 'Pro') {
+        return (credits * 4500) / 100;
+      } else {
+        return (credits * 500) / 100;
+      }
     }
   };
 
@@ -215,7 +223,7 @@ const DashboardPage: React.FC = () => {
                           {plan == 'Standard'
                             ? '150'
                             : plan == 'Pro'
-                            ? '300'
+                            ? '250'
                             : '10'}
                         </div>
                       </dd>

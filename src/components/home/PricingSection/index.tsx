@@ -63,9 +63,8 @@ const PricingSection: React.FC<Props> = ({ title, description, plans }) => {
             </div>
             <div className="mt-2 space-y-3">
               <div className="text-gray-700">10 credits</div>
-              <div className="text-gray-700">500 words</div>
+              <div className="text-gray-700">500 characters</div>
               <div className="text-gray-700">170 words</div>
-              <div className="text-gray-700">49 minutes saved</div>
             </div>
           </div>
           <div>
@@ -93,7 +92,8 @@ const PricingSection: React.FC<Props> = ({ title, description, plans }) => {
               <div className="text-gray-700">150 credits</div>
               <div className="text-gray-700">1000 characters</div>
               <div className="text-gray-700">330 words</div>
-              <div className="text-gray-700">749 minutes saved</div>
+              <div className="text-gray-700">1500 minutes saved</div>
+              <div className="text-gray-700">25 hours saved</div>
               <div className="text-gray-700">Access to all tools</div>
             </div>
           </div>
@@ -117,7 +117,8 @@ const PricingSection: React.FC<Props> = ({ title, description, plans }) => {
               <div className="text-gray-700">250 credits</div>
               <div className="text-gray-700">4500 characters</div>
               <div className="text-gray-700">1130 words</div>
-              <div className="text-gray-700">1249 minutes saved</div>
+              <div className="text-gray-700">11250 minutes saved</div>
+              <div className="text-gray-700">187 hours saved</div>
               <div className="text-gray-700">Access to all tools</div>
               <div className="text-gray-700">Early access to new features</div>
             </div>

@@ -1468,8 +1468,8 @@ const AnalysisPage: React.FC = () => {
               setAllowedCredits(150);
             }
             if (plan === 'Pro') {
-              amount = 300;
-              setAllowedCredits(300);
+              amount = 250;
+              setAllowedCredits(250);
             } else {
               amount = 10;
               setAllowedCredits(10);

@@ -9,7 +9,8 @@ export const STANDARD_PLAN = {
     '150 credits',
     '1000 characters',
     '330 words',
-    '749 minutes saved',
+    '1500 minutes saved',
+    '25 huors saved',
     'Access to all tools',
   ],
 };
@@ -23,9 +24,10 @@ export const PRO_PLAN = {
   title: 'Pro Plan',
   usps: [
     '250 credits',
-    '4000 characters',
+    '4500 characters',
     '1130 words',
-    '1499 minutes saved',
+    '11250 minutes saved',
+    '187 hours saved',
     'Access to all tools',
     'Early access to new features',
   ],
