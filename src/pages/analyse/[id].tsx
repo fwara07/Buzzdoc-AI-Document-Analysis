@@ -24,11 +24,6 @@ import {
   RenderHighlightsProps,
 } from '@react-pdf-viewer/highlight';
 import {
-  RenderCurrentPageLabel,
-  RenderCurrentPageLabelProps,
-  thumbnailPlugin,
-} from '@react-pdf-viewer/thumbnail';
-import {
   ToolbarSlot,
   TransformToolbarSlot,
   toolbarPlugin,
@@ -509,7 +504,7 @@ const AnalysisPage: React.FC = () => {
     if (plan == 'Standard') {
       textLength = 1000;
     } else if (plan == 'Pro') {
-      textLength = 1500;
+      textLength = 4500;
     } else {
       textLength = 500;
     }
@@ -1546,7 +1541,7 @@ const AnalysisPage: React.FC = () => {
 
         <div className="w-full p-0 h-screen overflowx-hidden bg-white rounded-lg shadow-md">
           {hasCredits ? (
-            <Worker workerUrl="https://unpkg.com/pdfjs-dist@2.6.347/build/pdf.worker.min.js">
+            <Worker workerUrl="https://unpkg.com/pdfjs-dist@2.9.359/build/pdf.worker.js">
               {pdfUrl === '' || pdfUrl === undefined || pdfUrl === null ? (
                 <h2 className="text-2xl font-bold leading-7 text-gray-800 sm:text-3xl sm:leading-9 sm:truncate"></h2>
               ) : (

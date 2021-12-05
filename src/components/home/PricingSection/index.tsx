@@ -114,10 +114,10 @@ const PricingSection: React.FC<Props> = ({ title, description, plans }) => {
               <div className="text-gray-700">/ mo</div>
             </div>
             <div className="mt-2 space-y-3">
-              <div className="text-gray-700">300 credits</div>
-              <div className="text-gray-700">1500 characters</div>
-              <div className="text-gray-700">500 words</div>
-              <div className="text-gray-700">1499 minutes saved</div>
+              <div className="text-gray-700">250 credits</div>
+              <div className="text-gray-700">4500 characters</div>
+              <div className="text-gray-700">1130 words</div>
+              <div className="text-gray-700">1249 minutes saved</div>
               <div className="text-gray-700">Access to all tools</div>
               <div className="text-gray-700">Early access to new features</div>
             </div>

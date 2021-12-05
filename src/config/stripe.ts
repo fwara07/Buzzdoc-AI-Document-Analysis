@@ -22,9 +22,9 @@ export const PRO_PLAN = {
     'Professionals seriously considering intergrating Buzzdoc into their work flow.',
   title: 'Pro Plan',
   usps: [
-    '300 credits',
-    '1500 characters',
-    '500 words',
+    '250 credits',
+    '4000 characters',
+    '1130 words',
     '1499 minutes saved',
     'Access to all tools',
     'Early access to new features',
