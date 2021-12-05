@@ -102,6 +102,7 @@ const AnalysisPage: React.FC = () => {
   const [hasCredits, setHasCredits] = useState(true);
   const [allowedCredits, setAllowedCredits] = useState(10);
   const [analysis, setAnalysis] = useState();
+  const [credits, setCredits] = useState(0);
   const [plan, setPlan] = useState('');
   const [notes, setNotes] = useState<Note[]>([]);
   const [summaries, setSummaries] = useState<Summarizer[]>([]);
@@ -356,7 +357,7 @@ const AnalysisPage: React.FC = () => {
     };
 
     const startSummarizer = async () => {
-      if (allowedCredits <= user.credits) {
+      if (allowedCredits < credits + 1) {
         setHasCredits(false);
       } else {
         setSummaryLoader(true);
@@ -393,7 +394,7 @@ const AnalysisPage: React.FC = () => {
     };
 
     const startExplainer = async () => {
-      if (allowedCredits <= user.credits) {
+      if (allowedCredits < credits + 1) {
         setHasCredits(false);
       } else {
         setExplainLoader(true);
@@ -431,7 +432,7 @@ const AnalysisPage: React.FC = () => {
     };
 
     const startKeywordz = async () => {
-      if (allowedCredits <= user.credits) {
+      if (allowedCredits < credits + 1) {
         setHasCredits(false);
       } else {
         const newString = props.selectedText.replace(/\s+/g, ' ').trim();
@@ -463,7 +464,7 @@ const AnalysisPage: React.FC = () => {
     };
 
     const startQuestions = async () => {
-      if (allowedCredits <= user.credits) {
+      if (allowedCredits < credits + 1) {
         setHasCredits(false);
       } else {
         const newString = props.selectedText.replace(/\s+/g, ' ').trim();
@@ -1460,6 +1461,7 @@ const AnalysisPage: React.FC = () => {
           setAnalysis(data);
           getPlan(user).then((plan) => {
             setPlan(plan);
+            setCredits(user.credits);
             let amount;
             if (plan === 'Standard') {
               amount = 150;
