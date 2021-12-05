@@ -379,6 +379,7 @@ const AnalysisPage: React.FC = () => {
           bestOf: 1,
           n: 1,
           stream: false,
+          stop: ['.'],
         });
         const summary: Summarizer = {
           id: ++summariesId,
