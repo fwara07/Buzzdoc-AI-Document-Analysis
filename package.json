@@ -24,7 +24,7 @@
     "@grpc/grpc-js": "^1.4.4",
     "@headlessui/react": "^1.4.2",
     "@heroicons/react": "^1.0.5",
-    "@react-pdf-viewer/core": "^2.11.0",
+    "@react-pdf-viewer/core": "^2.10.1",
     "@react-pdf-viewer/default-layout": "^2.11.0",
     "@react-pdf-viewer/highlight": "^2.11.0",
     "@react-pdf-viewer/thumbnail": "^2.11.0",
