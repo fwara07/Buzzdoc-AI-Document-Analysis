@@ -43,10 +43,10 @@ const SEO = () => (
     <meta name="msapplication-TileColor" content="#2b5797"></meta>
     <meta name="theme-color" content="#ffffff"></meta>
 
-    {/* Google Analytics */}
-    {/* <script
+    {/* Google  */}
+    <script
       async
-      src="https://www.googletagmanager.com/gtag/js?id=<YOUR_GA_ID_HERE>"
+      src="https://www.googletagmanager.com/gtag/js?id=G-0Z6MZVSYRB"
     />
     <script
       dangerouslySetInnerHTML={{
@@ -54,10 +54,10 @@ const SEO = () => (
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', '<YOUR_GA_ID_HERE>');
+              gtag('config', 'G-0Z6MZVSYRB');
           `,
       }}
-    /> */}
+    />
   </Head>
 );
 
