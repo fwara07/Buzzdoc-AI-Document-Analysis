@@ -437,9 +437,10 @@ const AnalysisPage: React.FC = () => {
       } else {
         const newString = props.selectedText.replace(/\s+/g, ' ').trim();
         setKeywordLoader(true);
+        console.log('Text: ' + newString + '\nKeywords:');
         const gptResponse = await openai.complete({
           engine: 'davinci',
-          prompt: 'Text: ' + newString + '\nKeywords:',
+          prompt: 'Text: ' + newString + '\n\nKeywords:',
           temperature: 0.3,
           maxTokens: 60,
           topP: 1,

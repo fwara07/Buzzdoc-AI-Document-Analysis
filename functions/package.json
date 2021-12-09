@@ -27,6 +27,7 @@
     "path-parse": "^1.0.7",
     "postmark": "^2.5.4",
     "randomstring": "^1.1.5",
+    "react-ga": "^3.3.0",
     "simple-oauth2": "3.4.0",
     "stripe": "^8.67.0"
   },
