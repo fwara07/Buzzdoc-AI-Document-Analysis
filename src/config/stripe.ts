@@ -10,7 +10,7 @@ export const STANDARD_PLAN = {
     '1000 characters',
     '330 words',
     '1500 minutes saved',
-    '25 huors saved',
+    '25 hours saved',
     'Access to all tools',
   ],
 };

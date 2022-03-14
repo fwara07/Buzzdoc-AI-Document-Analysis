@@ -3,30 +3,50 @@ import Layout from 'components/dashboard/Layout';
 import BreadCrumbs from 'components/dashboard/BreadCrumbs';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
-import { getAllUserAnalysis } from 'services/analysis';
-import Link from 'next/dist/client/link';
+import { storage } from 'config/firebase';
+import { createAnalysis, getAllUserAnalysis } from 'services/analysis';
+import { useToast } from 'hooks/useToast';
+import Link from 'next/link';
 import { getPlan } from 'utils/getPlan';
 import { useAuth } from 'hooks/useAuth';
 
 const DashboardPage: React.FC = () => {
   const [userAnalysis, setUserAnalysis] = useState([]);
+  const [renderModal, setRenderModal] = useState(false);
+  const [name, setName] = useState('');
+  const [pdfName, setPdfName] = useState('');
+  const [pdfUrl, setPdfUrl] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [progress, setProgress] = useState(null);
   const [plan, setPlan] = useState('');
   const { user } = useRequireAuth();
+  const { addToast } = useToast();
   const { updateUser } = useAuth();
+  const { push } = useRouter();
   console.log(user);
   console.log(user);
   useEffect(() => {
     if (user?.uid) {
       getPlan(user).then((plan) => setPlan(plan));
       console.log(user);
-      if (plan == 'Standard' || plan == 'Pro') {
+      const nowDate = new Date();
+      if (user?.subscription?.currentPeriodEnd) {
         const date = new Date(user.creationDate);
         date.setDate(date.getDate() + 30);
-        console.log(date);
-        const nowDate = new Date();
-        console.log(nowDate);
         if (nowDate >= date) {
           const data = { credits: 0 };
+          updateUser({ id: user.uid, data });
+        }
+      } else {
+        if (user?.lastUpdate) {
+          const date = new Date(user.lastUpdate);
+          date.setDate(date.getDate() + 30);
+          if (nowDate >= date) {
+            const data = { credits: 0, lastUpdate: new Date() };
+            updateUser({ id: user.uid, data });
+          }
+        } else {
+          const data = { credits: 0, lastUpdate: new Date() };
           updateUser({ id: user.uid, data });
         }
       }
@@ -40,6 +60,97 @@ const DashboardPage: React.FC = () => {
   if (!user) {
     return null;
   }
+
+  const handleUpload = (event) => {
+    const pdf = event.target.files[0];
+    console.log(pdf);
+    const uploadTask = storage.ref(`docs/${pdf.name}`).put(pdf);
+    uploadTask.on(
+      'state_changed',
+      (snapshot) => {
+        // Progress
+        const progress = Math.round(
+          (snapshot.bytesTransferred / snapshot.totalBytes) * 100
+        );
+        setProgress(progress);
+      },
+      (error) => {
+        // Error
+        console.log(error);
+      },
+      () => {
+        // Complete
+        storage
+          .ref(`docs`)
+          .child(pdf.name)
+          .getDownloadURL()
+          .then((url) => {
+            setPdfName(pdf.name);
+            setPdfUrl(url);
+            console.log(url);
+          });
+      }
+    );
+  };
+
+  const handleName = (e) => {
+    setName(e.target.value);
+  };
+
+  const onSubmit = async (event) => {
+    event.preventDefault();
+    setRenderModal(false);
+    setIsLoading(true);
+
+    const data = { name: '', pdfUrl: '' };
+    if (name != '') {
+      data['name'] = name;
+      if (pdfUrl) {
+        data['pdfUrl'] = pdfUrl;
+        const res = await createAnalysis({ name, pdfUrl });
+        console.log(res);
+        console.log(res);
+        setIsLoading(false);
+        if (res?.error) {
+          console.error(res.error);
+          addToast({
+            title: 'Error',
+            description: res.error.message,
+            type: 'error',
+          });
+        } else {
+          setName('');
+          setPdfUrl('');
+          setPdfName('');
+          push(`pdf/analyze/${localStorage.getItem('analysisID')}`);
+          localStorage.removeItem('analysisID');
+          addToast({
+            title: 'Analysis Started',
+            description: 'You have successfully started a document analysis.',
+            type: 'success',
+          });
+        }
+      } else {
+        addToast({
+          title: 'No Title created',
+          description: 'You must create a title to proceed.',
+          type: 'error',
+        });
+      }
+    } else {
+      addToast({
+        title: 'No pdf selected',
+        description: 'You must selected a pdf to proceed.',
+        type: 'error',
+      });
+    }
+    if (
+      localStorage.getItem('analysisID') !== null ||
+      localStorage.getItem('analysisID') !== undefined
+    ) {
+      localStorage.removeItem('analysisID');
+    }
+  };
 
   const greetUser = () => {
     console.log(user);
@@ -239,103 +350,178 @@ const DashboardPage: React.FC = () => {
             <div className="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
               <div className="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
                 <div className="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
-                  {userAnalysis.length === 0 ? (
-                    <div className="flex flex-col content-center justify-center">
-                      <div className="mt-20 mb-4 text-lg font-semibold text-center text-gray-900">
-                        No document analysis has been started.
-                      </div>
-                      <div className=" mb-3 text-base font-normal text-center text-gray-900">
-                        Click below to start a new analysis
-                      </div>
-                      <Link href="/analyse">
-                        <button className="self-center mb-20 w-44 text-center h-12 text-lg w-32 border-blue-400 border-2 rounded text-gray-900 hover:text-white hover:bg-blue-600">
-                          {'+ Create'}
-                        </button>
-                      </Link>
-                    </div>
-                  ) : (
-                    <table className="min-w-full divide-y divide-gray-200">
-                      <thead className="bg-gray-50">
-                        <tr>
-                          <th
-                            scope="col"
-                            className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                          >
-                            Name
-                          </th>
-                          <th
-                            scope="col"
-                            className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                          >
-                            Id
-                          </th>
-                          <th
-                            scope="col"
-                            className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
-                          >
-                            Credits
-                          </th>
-                          <th scope="col" className="relative px-6 py-3">
-                            <span className="sr-only">Edit</span>
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody className="bg-white divide-y divide-gray-200">
-                        {userAnalysis.map((analysis) => (
-                          <tr key={analysis.id}>
-                            <td className="px-6 py-4 whitespace-nowrap">
-                              <div className="flex items-center">
-                                <div className="flex-shrink-0 h-10 w-10">
-                                  <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    className="h-6 w-6"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
+                  <div className="relative rounded-xl overflow-auto p-8">
+                    <div className="grid grid-cols-2 gap-6 justify-items-stretch text-sm leading-6">
+                      <button
+                        onClick={() => setRenderModal(true)}
+                        className="h-72 rounded-lg flex flex-col items-center text-gray-900 justify-center bg-gray-50 hover:bg-blue-200 shadow-lg"
+                      >
+                        <div className="font-semibold text-xl">Pdf Anaysis</div>
+                        <p className="text-gray-700 px-12 py-2 text-sm">
+                          Use a set of AI tools to quickly and efficiently
+                          analyse pdf Documents.
+                        </p>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="h-24 w-24 pt-2"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={1}
+                            d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                          />
+                        </svg>
+                      </button>
+                      {renderModal ? (
+                        <>
+                          <div className="justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
+                            <div className="relative my-6 max-w-4xl w-96">
+                              {/*content*/}
+                              <div className="border rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+                                {/*header*/}
+                                <div className="flex items-start text-gray-900 justify-between p-5 border border-solid border-gray-200 rounded-lg">
+                                  <h3 className="text-2xl font-semibold">
+                                    Add a PDF Document
+                                  </h3>
+                                  <button
+                                    className="p-1 ml-auto bg-transparent border-0 text-black opacity-5 float-right text-3xl leading-none font-semibold outline-none focus:outline-none"
+                                    onClick={() => setRenderModal(false)}
                                   >
-                                    <path
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                      strokeWidth={2}
-                                      d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                                    />
-                                  </svg>
+                                    <span className="bg-transparent text-black opacity-5 h-6 w-6 text-2xl block outline-none focus:outline-none">
+                                      x
+                                    </span>
+                                  </button>
                                 </div>
-                                <div className="ml-4">
-                                  <div className="text-sm font-medium text-gray-900">
-                                    {analysis.name}
-                                  </div>
-                                  <div className="text-sm text-gray-500">
-                                    {getDate(analysis.createdAt)}
-                                  </div>
+                                {/*body*/}
+                                <div className="relative p-6 flex-auto">
+                                  <form onSubmit={onSubmit}>
+                                    <div className="p-3">
+                                      <div className="mb-2">
+                                        {' '}
+                                        <span className="text-sm">
+                                          Title
+                                        </span>{' '}
+                                        <input
+                                          type="text"
+                                          required
+                                          value={name}
+                                          onChange={handleName}
+                                          className="h-12 px-3 w-full border-gray-200 border rounded focus:outline-none focus:border-gray-300"
+                                        />{' '}
+                                      </div>
+                                      <div className="mb-2">
+                                        {' '}
+                                        <span>Attachments</span>
+                                        <div className="relative h-40 rounded-lg border-dashed border-2 border-gray-200 bg-white flex justify-center items-center hover:cursor-pointer">
+                                          <div className="absolute">
+                                            <div className="flex flex-col items-center ">
+                                              {' '}
+                                              <i className="fa fa-cloud-upload fa-3x text-gray-200"></i>{' '}
+                                              <span className="block text-gray-400 font-normal">
+                                                Drag your file here
+                                              </span>{' '}
+                                              <span className="block text-gray-400 font-normal">
+                                                or
+                                              </span>{' '}
+                                              <span className="block text-blue-400 font-normal">
+                                                Browse file
+                                              </span>{' '}
+                                            </div>
+                                          </div>{' '}
+                                          <input
+                                            type="file"
+                                            className="h-full w-full opacity-0"
+                                            accept=".pdf"
+                                            name=""
+                                            onChange={handleUpload}
+                                            required
+                                          />
+                                        </div>
+                                        <div className="flex justify-between items-center text-gray-400">
+                                          {' '}
+                                          <span>
+                                            Accepted file type: (.pdf) only
+                                          </span>{' '}
+                                          <span className="flex items-center ">
+                                            <i className="fa fa-lock mr-1"></i>{' '}
+                                            secure
+                                          </span>{' '}
+                                        </div>
+                                      </div>
+                                      {pdfName !== '' && (
+                                        <div className="my-4 flex justify-center items-center m-1 font-medium py-3 px-2 bg-white rounded-full text-orange-100 bg-white border border-blue-700 ">
+                                          <div className="text-xs font-medium max-w-full flex-initial">
+                                            {pdfName}
+                                          </div>
+                                        </div>
+                                      )}
+                                      <div className="mt-3 text-center pb-3">
+                                        {' '}
+                                        <button
+                                          type="submit"
+                                          disabled={
+                                            pdfUrl === '' || isLoading
+                                              ? true
+                                              : false
+                                          }
+                                          className="h-12 text-lg w-32 bg-blue-600 rounded text-white hover:bg-blue-700"
+                                        >
+                                          {isLoading ? 'Loading...' : 'Start'}
+                                        </button>{' '}
+                                      </div>
+                                    </div>
+                                  </form>
+                                </div>
+                                {/*footer*/}
+                                <div className="flex items-center justify-end p-6 border border-solid border-gray-200 rounded-b">
+                                  <button
+                                    className="text-red-500 background-transparent font-bold uppercase px-6 py-2 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                                    type="button"
+                                    onClick={() => setRenderModal(false)}
+                                  >
+                                    Close
+                                  </button>
                                 </div>
                               </div>
-                            </td>
-                            <td className="px-6 py-4 whitespace-nowrap">
-                              <div className="text-sm text-gray-900">
-                                {analysis.id}
-                              </div>
-                            </td>
-                            <td className="px-6 py-4 whitespace-nowrap">
-                              <span
-                                className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800`}
-                              >
-                                {getCredits({ ...analysis })}
-                              </span>
-                            </td>
-                            <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                              <a
-                                href={`/analyse/${analysis.id}`}
-                                className="text-indigo-600 hover:text-indigo-900"
-                              >
-                                Visit
-                              </a>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  )}
+                            </div>
+                          </div>
+                          <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
+                        </>
+                      ) : null}
+                      <button
+                        onClick={() => {
+                          push(`text/analyze/${Date.now()}`);
+                        }}
+                        className="h-72 rounded-lg flex flex-col items-center text-gray-900 justify-center bg-gray-50 hover:bg-blue-200 shadow-lg"
+                      >
+                        <div className="font-semibold text-xl">
+                          Plain Text Analysis
+                        </div>
+                        <p className="text-gray-700 px-12 py-2 text-sm">
+                          With a set of many AI tools, you can analyse any plain
+                          text very easily.
+                        </p>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="h-24 w-24 pt-2"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={1}
+                            d="M4 6h16M4 12h16M4 18h7"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

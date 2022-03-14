@@ -61,15 +61,26 @@ export const DashboardHeader: React.FC = () => {
                       Dashboard
                     </a>
                   </Link>
-                  <Link href="/analyse">
+                  <Link href="/saved">
                     <a
                       className={
-                        router.pathname?.includes('/analyse')
+                        router.pathname?.includes('/saved')
                           ? 'mr-4 px-3 py-2 rounded text-sm font-medium text-gray-900 bg-gray-200 focus:outline-none focus:text-gray-600 focus:bg-gray-100'
                           : 'mr-4 px-3 py-2 rounded text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:bg-gray-100'
                       }
                     >
-                      Analyse
+                      Saved
+                    </a>
+                  </Link>
+                  <Link href="/scanner">
+                    <a
+                      className={
+                        router.pathname?.includes('/scanner')
+                          ? 'mr-4 px-3 py-2 rounded text-sm font-medium text-gray-900 bg-gray-200 focus:outline-none focus:text-gray-600 focus:bg-gray-100'
+                          : 'mr-4 px-3 py-2 rounded text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:bg-gray-100'
+                      }
+                    >
+                      Scanner
                     </a>
                   </Link>
                   <Link href="/account">

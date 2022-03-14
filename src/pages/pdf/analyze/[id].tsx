@@ -25,7 +25,6 @@ import {
 } from '@react-pdf-viewer/highlight';
 import {
   ToolbarSlot,
-  TransformToolbarSlot,
   toolbarPlugin,
   ToolbarProps,
   MoreActionsPopover,
@@ -101,6 +100,7 @@ const AnalysisPage: React.FC = () => {
   const [message, setMessage] = useState('');
   const [hasCredits, setHasCredits] = useState(true);
   const [allowedCredits, setAllowedCredits] = useState(10);
+  const [renderModal, setRenderModal] = useState(false);
   const [analysis, setAnalysis] = useState();
   const [credits, setCredits] = useState(0);
   const [plan, setPlan] = useState('');
@@ -120,6 +120,7 @@ const AnalysisPage: React.FC = () => {
 
   const router = useRouter();
   const { id } = router.query;
+  const route = router.query;
 
   let noteId = notes.length;
   let summariesId = summaries.length;
@@ -142,11 +143,11 @@ const AnalysisPage: React.FC = () => {
 
   const breadCrumbs = {
     back: {
-      path: '/analyse',
+      path: '/dashboard',
       text: 'Back',
     },
     first: {
-      path: `/analyse/${id}`,
+      path: `/pdf/analyze/${id}`,
       text: 'Analyse',
     },
   };
@@ -383,6 +384,7 @@ const AnalysisPage: React.FC = () => {
           highlightAreas: props.highlightAreas,
           quote: props.selectedText,
         };
+        setCredits(credits + 1);
         const data = { credits: user.credits + 1 };
         updateUser({ id: user.uid, data }).then((data) => console.log(data));
         setSummaries(summaries.concat([summary]));
@@ -400,6 +402,11 @@ const AnalysisPage: React.FC = () => {
         setExplainLoader(true);
         console.log('stating explantions...');
         const newString = props.selectedText.replace(/\s+/g, ' ').trim();
+        console.log(
+          'My second grader asked me what this passage means:\n"""\n' +
+            newString +
+            '\n"""\nI rephrased it for him, in plain language a second grader can understand:\n"""\n'
+        );
         const gptResponse = await openai.complete({
           engine: 'davinci',
           prompt:
@@ -421,6 +428,7 @@ const AnalysisPage: React.FC = () => {
           highlightAreas: props.highlightAreas,
           quote: props.selectedText,
         };
+        setCredits(credits + 1);
         const data = { credits: user.credits + 2 };
         updateUser({ id: user.uid, data });
         setExplanations(explanations.concat([explanation]));
@@ -454,6 +462,7 @@ const AnalysisPage: React.FC = () => {
           highlightAreas: props.highlightAreas,
           quote: props.selectedText,
         };
+        setCredits(credits + 1);
         const data = { credits: user.credits + 1 };
         updateUser({ id: user.uid, data });
         setKeywords(keywords.concat([keyword]));
@@ -492,6 +501,7 @@ const AnalysisPage: React.FC = () => {
           highlightAreas: props.highlightAreas,
           quote: props.selectedText,
         };
+        setCredits(credits + 1);
         const data = { credits: user.credits + 2 };
         updateUser({ id: user.uid, data });
         setQuestions(questions.concat([question]));
@@ -1220,20 +1230,18 @@ const AnalysisPage: React.FC = () => {
           ZoomOut,
         } = slots;
         return (
-          <div
-            style={{
-              alignItems: 'center',
-              display: 'flex',
-            }}
-          >
+          <>
             <div style={{ padding: '0px 2px' }}>
               <ShowSearchPopover />
             </div>
             <div style={{ padding: '0px 2px' }}>
               <GoToPreviousPage />
             </div>
+            <div style={{ padding: '0px 2px', width: '4rem' }}>
+              <CurrentPageInput />
+            </div>
             <div style={{ padding: '0px 2px' }}>
-              <CurrentPageInput /> <NumberOfPages />
+              / <NumberOfPages />
             </div>
             <div style={{ padding: '0px 2px' }}>
               <GoToNextPage />
@@ -1260,29 +1268,50 @@ const AnalysisPage: React.FC = () => {
                     disabled={isSaved ? true : false}
                     onClick={saveProgress}
                     aria-label="Save"
-                    className="rpv-core__minimal-button"
+                    className="rpv-core__minimal-button w-full"
                     type="button"
                   >
-                    {!isSaved && (
-                      <span className="absolute bg-red-600 pr-2 py-1 text-xs font-bold rounded-full ml-1"></span>
+                    {isSaved ? (
+                      <div className="flex">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="h-6 w-6"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="blue"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                        <div className="font-semibold text-indigo-600">
+                          Saved
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="flex">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="h-6 w-6"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="red"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M6 18L18 6M6 6l12 12"
+                          />
+                        </svg>
+                        <div className="font-semibold text-indigo-600">
+                          Not Saved
+                        </div>
+                      </div>
                     )}
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      strokeWidth={1}
-                      focusable="false"
-                      height="22px"
-                      width="22px"
-                      aria-hidden="true"
-                      className="rpv-core__icon"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={1}
-                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
-                      />
-                    </svg>
                   </button>
                 }
                 content={() => <div>Save</div>}
@@ -1304,7 +1333,7 @@ const AnalysisPage: React.FC = () => {
             <div style={{ padding: '0px 2px' }}>
               <MoreActionsPopover toolbarSlot={slots} />
             </div>
-          </div>
+          </>
         );
       }}
     </Toolbar>
@@ -1458,66 +1487,106 @@ const AnalysisPage: React.FC = () => {
     if (user?.uid) {
       console.log(user);
       try {
-        getAnalysis(String(id)).then((data) => {
-          setAnalysis(data);
-          getPlan(user).then((plan) => {
-            setPlan(plan);
-            setCredits(user.credits);
-            let amount;
-            if (plan === 'Standard') {
-              amount = 150;
-              setAllowedCredits(150);
-            }
-            if (plan === 'Pro') {
-              amount = 250;
-              setAllowedCredits(250);
-            } else {
-              amount = 10;
-              setAllowedCredits(10);
-            }
-            if (user.credits >= amount) {
-              setHasCredits(false);
-            } else {
-              setHasCredits(true);
-            }
+        if (route.hasOwnProperty('saved')) {
+          if (route.saved === 'true') {
+            getAnalysis(String(id)).then((data) => {
+              setAnalysis(data);
+              getPlan(user).then((plan) => {
+                setPlan(plan);
+                setCredits(user.credits);
+                let amount;
+                if (plan === 'Standard') {
+                  amount = 150;
+                  setAllowedCredits(150);
+                }
+                if (plan === 'Pro') {
+                  amount = 250;
+                  setAllowedCredits(250);
+                } else {
+                  amount = 10;
+                  setAllowedCredits(10);
+                }
+                if (user.credits >= amount) {
+                  setHasCredits(false);
+                } else {
+                  setHasCredits(true);
+                }
+              });
+              console.log(data);
+              setPdfUrl(data.pdfUrl);
+              const notes = data['tools']['notes'];
+              if (notes[0] === null) {
+                setNotes(notes.slice(1));
+              } else {
+                setNotes(notes);
+              }
+              const summaries = data['tools']['summaries'];
+              if (summaries[0] === null) {
+                setSummaries(summaries.slice(1));
+              } else {
+                setSummaries(summaries);
+              }
+              const explanations = data['tools']['explainations'];
+              if (explanations[0] === null) {
+                setExplanations(explanations.slice(1));
+              } else {
+                setExplanations(explanations);
+              }
+              const keywords = data['tools']['keywords'];
+              if (keywords[0] === null) {
+                setKeywords(keywords.slice(1));
+              } else {
+                setKeywords(keywords);
+              }
+              let questions = data['tools']['questions'];
+              if (questions === undefined) {
+                questions = [];
+              }
+              if (questions[0] === null) {
+                setQuestions(questions.slice(1));
+              } else {
+                setQuestions(questions);
+              }
+              console.log(notes);
+            });
+          }
+        } else if (route.hasOwnProperty('new')) {
+          if (route.new == 'true') {
+            getAnalysis(String(id)).then((data) => {
+              setAnalysis(data);
+              getPlan(user).then((plan) => {
+                setPlan(plan);
+                setCredits(user.credits);
+                let amount;
+                if (plan === 'Standard') {
+                  amount = 150;
+                  setAllowedCredits(150);
+                }
+                if (plan === 'Pro') {
+                  amount = 250;
+                  setAllowedCredits(250);
+                } else {
+                  amount = 10;
+                  setAllowedCredits(10);
+                }
+                if (user.credits >= amount) {
+                  setHasCredits(false);
+                } else {
+                  setHasCredits(true);
+                }
+              });
+              console.log(data);
+              setPdfUrl(data.pdfUrl);
+            });
+          }
+        } else {
+          push('/dashboard');
+          addToast({
+            title: 'Error',
+            description: 'There was an error getting the document.',
+            type: 'error',
           });
-          console.log(data);
-          setPdfUrl(data.pdfUrl);
-          const notes = data['tools']['notes'];
-          if (notes[0] === null) {
-            setNotes(notes.slice(1));
-          } else {
-            setNotes(notes);
-          }
-          const summaries = data['tools']['summaries'];
-          if (summaries[0] === null) {
-            setSummaries(summaries.slice(1));
-          } else {
-            setSummaries(summaries);
-          }
-          const explanations = data['tools']['explainations'];
-          if (explanations[0] === null) {
-            setExplanations(explanations.slice(1));
-          } else {
-            setExplanations(explanations);
-          }
-          const keywords = data['tools']['keywords'];
-          if (keywords[0] === null) {
-            setKeywords(keywords.slice(1));
-          } else {
-            setKeywords(keywords);
-          }
-          let questions = data['tools']['questions'];
-          if (questions === undefined) {
-            questions = [];
-          }
-          if (questions[0] === null) {
-            setQuestions(questions.slice(1));
-          } else {
-            setQuestions(questions);
-          }
-          console.log(notes);
-        });
+        }
       } catch (_err) {
         console.error(_err);
         push('/dashboard');
@@ -1534,7 +1603,7 @@ const AnalysisPage: React.FC = () => {
 
   return (
     <Layout>
-      <div className="max-w-6xl px-4 py-10 pb-12 mx-auto max-w-7xl sm:px-6 lg:px-8">
+      <div className=" py-10 pb-12 mx-auto max-w-screen-2xl ">
         <header className="pb-4 pl-3 mb-6 border-b-2 border-gray-300 sm:py-6">
           {breadCrumbs && <BreadCrumbs breadCrumbs={breadCrumbs} />}
           <div className="mt-2 md:flex md:items-center md:justify-between">
@@ -1548,7 +1617,7 @@ const AnalysisPage: React.FC = () => {
 
         <div className="w-full p-0 h-screen overflowx-hidden bg-white rounded-lg shadow-md">
           {hasCredits ? (
-            <Worker workerUrl="https://unpkg.com/pdfjs-dist@2.9.359/build/pdf.worker.js">
+            <Worker workerUrl="https://unpkg.com/pdfjs-dist@2.11.338/build/pdf.worker.js">
               {pdfUrl === '' || pdfUrl === undefined || pdfUrl === null ? (
                 <h2 className="text-2xl font-bold leading-7 text-gray-800 sm:text-3xl sm:leading-9 sm:truncate"></h2>
               ) : (
@@ -1579,13 +1648,13 @@ const AnalysisPage: React.FC = () => {
                     d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
                   />
                 </svg>
-                <div className="text-center text-2xl text-gray-600 mb-10">
-                  You are out of credits.<br></br> Please upgrade to get more
-                  credits.
+                <div className="mx-auto text-center text-xl text-gray-600 mb-8 w-3/5">
+                  You're out of credits. Please upgrade or wait for your plan to
+                  renew.
                 </div>
                 <a
                   href="/account/billing"
-                  className="px-6 py-2 mt-12 text-sm font-medium leading-5 text-center text-white capitalize bg-blue-600 rounded-lg hover:bg-blue-500 md:mx-0 md:w-auto focus:outline-none"
+                  className="px-6 py-2 mt-10 text-sm font-medium leading-5 text-center text-white capitalize bg-blue-600 rounded-lg hover:bg-blue-500 md:mx-0 md:w-auto focus:outline-none"
                 >
                   Upgrade
                 </a>
