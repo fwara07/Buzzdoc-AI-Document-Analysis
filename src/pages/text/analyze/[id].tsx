@@ -315,8 +315,8 @@ const PlainTextPage = () => {
                                         />
                                       </svg>
                                       <div className="mx-auto text-center text-xl text-gray-600 mb-8 w-3/5">
-                                        You're out of credits. Please upgrade or
-                                        wait for your plan to renew.
+                                        You&apos;re out of credits. Please
+                                        upgrade or wait for your plan to renew.
                                       </div>
                                       <a
                                         href="/account/billing"
@@ -379,8 +379,8 @@ const PlainTextPage = () => {
                       Quick Lookup
                     </div>
                     <p className="pl-8 pr-4 mb-6 text-sm">
-                      Get the meaning of your content, whether it's a word,
-                      sentence or paragraph
+                      Get the meaning of your content, whether it&apos; s a
+                      word, sentence or paragraph
                     </p>
                   </div>
                 </button>
@@ -410,7 +410,8 @@ const PlainTextPage = () => {
                       Grammar Correction
                     </div>
                     <p className="pl-8 pr-4 mb-6 text-sm">
-                      Correct your content's grammar, spelling, poncutation, etc
+                      Correct your content&apos;s grammar, spelling,
+                      poncutation, etc
                     </p>
                   </div>
                 </button>

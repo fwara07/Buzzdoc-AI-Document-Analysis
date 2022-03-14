@@ -59,9 +59,7 @@ const Scanner = () => {
       .then((result) => {
         console.log(result);
         // Get Confidence score
-        let confidence = result['data']['confidence'];
-
-        let text = result['data']['text'];
+        const text = result['data']['text'];
         setLoading(false);
         setText(text);
         alert(text);

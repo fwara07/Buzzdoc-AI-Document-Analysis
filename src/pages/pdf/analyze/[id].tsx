@@ -1649,8 +1649,8 @@ const AnalysisPage: React.FC = () => {
                   />
                 </svg>
                 <div className="mx-auto text-center text-xl text-gray-600 mb-8 w-3/5">
-                  You're out of credits. Please upgrade or wait for your plan to
-                  renew.
+                  You&apos;re out of credits. Please upgrade or wait for your
+                  plan to renew.
                 </div>
                 <a
                   href="/account/billing"
